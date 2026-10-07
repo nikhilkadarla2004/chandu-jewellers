@@ -13,6 +13,7 @@ var STORE = {
   address: 'Karimnagar, Telangana', // TODO: put the full shop address here (street, landmark, PIN)
   mapsQuery: 'Chandu Jewellers Karimnagar', // what Google Maps searches for; exact address works best
   hours: [],                        // e.g. ['Mon–Sat · 10:00 AM – 9:00 PM', 'Sunday · 10:00 AM – 2:00 PM']
+  hours_te: [],                     // same in Telugu, e.g. ['సోమ–శని · ఉదయం 10 – రాత్రి 9']
   instagram: 'https://instagram.com/chandujewellers1996',
   facebook: 'https://www.facebook.com/profile.php?id=chandujewellery',
   googleReviews: ''                 // paste your Google Business review link to show a "Read our reviews" button
@@ -28,8 +29,13 @@ var STORE = {
      updated | 29 Sep 2026, 10 AM
    then File → Share → Publish to web → CSV, and paste that link in `sheetCsvUrl`.
    The site reads the sheet on every visit, so rates can be changed from a phone.
-   Leave everything empty and the site simply says "WhatsApp us for today's rate". */
+   If neither is filled in, the site shows the LIVE market rate (see `live` below).
+   A store rate (A or B) always wins over the live market rate. */
 var RATES = {
+  // Live market rate: international gold/silver price in ₹ (refreshed every few minutes)
+  // + Indian import duty. It is indicative and before GST — the counter rate can differ a little.
+  live: true,
+  importDutyPercent: 6,   // Basic customs duty + AIDC on gold/silver (Union Budget 2024). Adjust if the govt changes it.
   sheetCsvUrl: '',
   updated: '',
   gold24: null,
@@ -52,96 +58,135 @@ var CATEGORIES = {
   harams: 'Harams',
   mangalsutras: 'Mangalsutras'
 };
+var CATEGORIES_TE = {
+  rings: 'ఉంగరాలు',
+  earrings: 'చెవిపోగులు',
+  necklaces: 'నెక్లెస్‌లు',
+  pendants: 'లాకెట్లు',
+  chains: 'చైన్లు',
+  bracelets: 'బ్రేస్‌లెట్లు',
+  bangles: 'గాజులు',
+  harams: 'హారాలు',
+  mangalsutras: 'మంగళసూత్రాలు'
+};
 
 /* ---------- Jewellery ----------
    Copy one block, change the values, save. That's it.
+   name_te / metal_te / desc_te → Telugu text (optional; English is shown if missing)
    featured: true  → also shows in "Trending Now"
    tags            → words people might search for (bridal, daily wear, gift…)
-   NOTE: the current photos are stock images used as placeholders —
-   replace them with real photos of the store's pieces (square, ~900px). */
+   Photos: square, ~900px, in images/catalog/. */
 var JEWELERY_DATA = [
   {
     id: 1, name: 'Diamond Halo Ring', category: 'rings', featured: true,
     image: 'images/featured/item-1.webp', metal: 'Gold with diamonds',
     desc: 'A centre stone framed by a halo of pavé diamonds on a split shank.',
+    name_te: 'వజ్రాల హాలో ఉంగరం', metal_te: 'వజ్రాలతో బంగారం',
+    desc_te: 'మధ్య రాయి చుట్టూ చిన్న వజ్రాల వలయం.',
     tags: ['engagement', 'diamond', 'gift']
   },
   {
     id: 2, name: 'Classic Gold Bands', category: 'rings', featured: true,
     image: 'images/categories/chains.webp', metal: 'Yellow gold',
     desc: 'Smooth, comfort-fit wedding bands — made as a matching pair.',
+    name_te: 'క్లాసిక్ బంగారు ఉంగరాలు', metal_te: 'పసుపు బంగారం',
+    desc_te: 'నునుపైన, సౌకర్యవంతమైన పెళ్లి ఉంగరాల జంట.',
     tags: ['wedding', 'couple', 'daily wear']
   },
   {
     id: 3, name: 'Gemstone Flower Cocktail Ring', category: 'rings',
     image: 'images/catalog/gemstone-flower-ring.webp', metal: 'White gold, amethyst & citrine',
     desc: 'Pear-cut amethyst and citrine petals around a diamond centre.',
+    name_te: 'రత్నాల పువ్వు ఉంగరం', metal_te: 'వైట్ గోల్డ్, అమెథిస్ట్ & సిట్రిన్',
+    desc_te: 'వజ్రం చుట్టూ అమెథిస్ట్, సిట్రిన్ రేకులు.',
     tags: ['statement', 'party', 'gemstone']
   },
   {
     id: 4, name: 'Sapphire Drop Earrings', category: 'earrings', featured: true,
     image: 'images/categories/harams.webp', metal: 'White gold, sapphire & diamonds',
     desc: 'Pear sapphires set in a baguette-diamond frame. Made for evenings.',
+    name_te: 'నీలమణి డ్రాప్ చెవిపోగులు', metal_te: 'వైట్ గోల్డ్, నీలమణి & వజ్రాలు',
+    desc_te: 'వజ్రాల ఫ్రేమ్‌లో పొదిగిన నీలమణులు — సాయంత్రపు వేడుకలకు.',
     tags: ['party', 'gemstone', 'diamond']
   },
   {
     id: 5, name: 'Blue Heart Drop Earrings', category: 'earrings',
     image: 'images/featured/item-4.webp', metal: 'Gold with blue crystal',
     desc: 'Light heart drops on gold hooks — an easy everyday pair.',
+    name_te: 'నీలి హార్ట్ చెవిపోగులు', metal_te: 'నీలి క్రిస్టల్‌తో బంగారం',
+    desc_te: 'తేలికైన హార్ట్ డ్రాప్స్ — రోజూ పెట్టుకోవడానికి.',
     tags: ['daily wear', 'gift', 'light weight']
   },
   {
     id: 6, name: 'Gold Knot Earrings', category: 'earrings',
     image: 'images/catalog/gold-knot-earrings.webp', metal: 'Yellow gold',
     desc: 'Polished love-knot studs with a modern, minimal shape.',
+    name_te: 'బంగారు ముడి చెవిపోగులు', metal_te: 'పసుపు బంగారం',
+    desc_te: 'ఆధునిక, సింపుల్ డిజైన్‌లో మెరిసే ముడి స్టడ్స్.',
     tags: ['daily wear', 'office', 'light weight']
   },
   {
     id: 7, name: 'Antique Gold Necklace Set', category: 'necklaces', featured: true,
     image: 'images/featured/item-9.webp', metal: 'Antique-finish gold with rubies',
     desc: 'Temple-style necklace with ruby drops and matching earrings.',
+    name_te: 'యాంటిక్ బంగారు నెక్లెస్ సెట్', metal_te: 'కెంపులతో యాంటిక్ బంగారం',
+    desc_te: 'కెంపు చుక్కలతో టెంపుల్ స్టైల్ నెక్లెస్, మ్యాచింగ్ చెవిపోగులు.',
     tags: ['bridal', 'wedding', 'traditional', 'temple']
   },
   {
     id: 8, name: 'Pearl Strand Necklace', category: 'necklaces', featured: true,
     image: 'images/featured/item-7.webp', metal: 'Pearls with a gold clasp',
     desc: 'A single strand of lustrous pearls with a diamond-set clasp.',
+    name_te: 'ముత్యాల నెక్లెస్', metal_te: 'ముత్యాలు, బంగారు క్లాస్ప్',
+    desc_te: 'వజ్రాల క్లాస్ప్‌తో మెరిసే ముత్యాల వరుస.',
     tags: ['gift', 'classic', 'pearl']
   },
   {
     id: 9, name: 'Diamond Heart Pendant', category: 'pendants', featured: true,
     image: 'images/featured/item-3.webp', metal: 'White gold with diamonds',
     desc: 'An open heart lined with diamonds on a fine chain.',
+    name_te: 'వజ్రాల హార్ట్ లాకెట్', metal_te: 'వైట్ గోల్డ్ & వజ్రాలు',
+    desc_te: 'సన్నని చైన్‌పై వజ్రాలు పొదిగిన హార్ట్.',
     tags: ['gift', 'diamond', 'anniversary']
   },
   {
     id: 10, name: 'Layered Pendant Chain', category: 'chains', featured: true,
     image: 'images/featured/item-5.webp', metal: 'Yellow gold with blue topaz',
     desc: 'Two layered chains — a gemstone drop above a crescent moon.',
+    name_te: 'లేయర్డ్ లాకెట్ చైన్', metal_te: 'బ్లూ టోపాజ్‌తో బంగారం',
+    desc_te: 'రెండు వరుసల చైన్ — రత్నం, చంద్రవంక లాకెట్లు.',
     tags: ['daily wear', 'layering', 'gemstone']
   },
   {
     id: 11, name: 'Delicate Layered Necklace', category: 'chains',
     image: 'images/catalog/layered-pendant-necklace.webp', metal: 'Rose gold',
     desc: 'Fine layered chains with small charm drops.',
+    name_te: 'సన్నని లేయర్డ్ నెక్లెస్', metal_te: 'రోజ్ గోల్డ్',
+    desc_te: 'చిన్న చార్మ్‌లతో సన్నని చైన్లు.',
     tags: ['daily wear', 'light weight', 'office']
   },
   {
     id: 12, name: 'Gold Link Bracelet', category: 'bracelets', featured: true,
     image: 'images/featured/item-2.webp', metal: 'Yellow gold',
     desc: 'Bold, polished links with a secure clasp.',
+    name_te: 'బంగారు లింక్ బ్రేస్‌లెట్', metal_te: 'పసుపు బంగారం',
+    desc_te: 'భద్రమైన క్లాస్ప్‌తో బోల్డ్ లింకులు.',
     tags: ['daily wear', 'gift', 'men']
   },
   {
     id: 13, name: 'Diamond Link Bracelet', category: 'bracelets',
     image: 'images/featured/item-8.webp', metal: 'White gold with diamonds',
     desc: 'Oval links pavé-set with diamonds and a solitaire in each.',
+    name_te: 'వజ్రాల లింక్ బ్రేస్‌లెట్', metal_te: 'వైట్ గోల్డ్ & వజ్రాలు',
+    desc_te: 'ప్రతి లింక్‌లో వజ్రాలు పొదిగిన బ్రేస్‌లెట్.',
     tags: ['diamond', 'party', 'anniversary']
   },
   {
     id: 14, name: 'Rose-Gold Diamond Bangle', category: 'bangles', featured: true,
     image: 'images/catalog/rose-gold-diamond-bangle.webp', metal: 'Rose gold with diamonds',
     desc: 'A paisley-pattern bangle with a band of diamonds.',
+    name_te: 'రోజ్ గోల్డ్ వజ్రాల గాజు', metal_te: 'రోజ్ గోల్డ్ & వజ్రాలు',
+    desc_te: 'వజ్రాల వరుసతో మామిడి పిందె డిజైన్ గాజు.',
     tags: ['diamond', 'bridal', 'gift']
   }
 ];

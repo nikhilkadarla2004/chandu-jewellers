@@ -473,3 +473,48 @@ button.item-card { border: 0; padding: 0; text-align: left; font: inherit; }
   .rate-s { font-size: 0.66rem; }
   .rates, .appointment, .guide, .visit, .faq { padding: 72px 0; }
 }
+
+/* ---------- Language switch ---------- */
+.lang-btn {
+  border: 1px solid var(--gold); background: transparent; color: var(--burgundy);
+  font-family: 'Noto Sans Telugu', 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 500;
+  padding: 6px 12px; border-radius: 999px; cursor: pointer; line-height: 1.2; margin: 0 4px;
+  transition: background 0.25s, color 0.25s;
+}
+.lang-btn:hover { background: var(--burgundy); color: var(--ivory); border-color: var(--burgundy); }
+.lang-btn[lang="en"] { font-family: 'Outfit', sans-serif; letter-spacing: 0.1em; }
+
+/* ---------- Telugu typography ---------- */
+html[lang="te"] body { font-family: 'Noto Sans Telugu', 'Outfit', sans-serif; line-height: 1.85; }
+html[lang="te"] h1, html[lang="te"] h2, html[lang="te"] h3, html[lang="te"] .hero-title, html[lang="te"] .section-title,
+html[lang="te"] .modal-title, html[lang="te"] .faq-list summary, html[lang="te"] .cat-card-label,
+html[lang="te"] .item-card-label, html[lang="te"] .jewelery-card-body h3, html[lang="te"] .why-card h3 {
+  font-family: 'Noto Serif Telugu', 'Cormorant Garamond', serif;
+}
+/* Wide letter-spacing and all-caps break Telugu conjunct letters */
+html[lang="te"] .section-label, html[lang="te"] .hero-eyebrow, html[lang="te"] .nav-links a, html[lang="te"] .btn,
+html[lang="te"] .btn-cinema, html[lang="te"] .stat-label, html[lang="te"] .calc-tab, html[lang="te"] .calc-fields label,
+html[lang="te"] .appointment-form label, html[lang="te"] .chip-group legend, html[lang="te"] .qv-cat, html[lang="te"] .rate-k,
+html[lang="te"] .calc-total span, html[lang="te"] .qv-nav button, html[lang="te"] .quick-view-hint, html[lang="te"] .qv-zoom-hint,
+html[lang="te"] .jewelery-card-body .price, html[lang="te"] .category-tag, html[lang="te"] .hero-scroll-cue, html[lang="te"] .marquee-track span,
+html[lang="te"] .karat-table th, html[lang="te"] .promo-cta, html[lang="te"] .cat-card-empty small {
+  letter-spacing: 0.02em; text-transform: none;
+}
+html[lang="te"] .hero-title { font-size: clamp(2.1rem, 5vw, 3.8rem); line-height: 1.3; }
+html[lang="te"] .section-title { line-height: 1.4; }
+html[lang="te"] .nav-links { gap: 22px; }
+html[lang="te"] .nav-links a { font-size: 0.92rem; }
+
+/* ---------- Live rate indicator ---------- */
+.live-dot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3ddc84;
+  margin-right: 6px; vertical-align: middle; box-shadow: 0 0 0 0 rgba(61, 220, 132, 0.6);
+  animation: livePulse 1.8s ease-out infinite;
+}
+@keyframes livePulse { 70% { box-shadow: 0 0 0 7px rgba(61, 220, 132, 0); } 100% { box-shadow: 0 0 0 0 rgba(61, 220, 132, 0); } }
+.rate-updated small { display: inline-block; margin-top: 4px; opacity: 0.85; }
+@media (max-width: 768px) { .lang-btn { padding: 5px 10px; font-size: 0.78rem; } }
+/* Telugu glyphs need more size than Latin small caps to stay readable */
+html[lang="te"] .section-label, html[lang="te"] .calc-fields label, html[lang="te"] .appointment-form label,
+html[lang="te"] .chip-group legend, html[lang="te"] .rate-k, html[lang="te"] .calc-tab, html[lang="te"] .calc-total span,
+html[lang="te"] .stat-label, html[lang="te"] .qv-cat, html[lang="te"] .rate-updated small, html[lang="te"] .hero-eyebrow { font-size: 0.9rem; }
