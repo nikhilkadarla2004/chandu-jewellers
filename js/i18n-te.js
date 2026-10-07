@@ -69,6 +69,9 @@ var I18N_TE = {
   'Begin Your Story': 'మీ కథ మొదలుపెట్టండి',
   'Visit Us': 'మమ్మల్ని సందర్శించండి',
   'Scroll to discover': 'కిందకు స్క్రోల్ చేయండి',
+  'Hallmarked with HUID': 'HUID తో హాల్‌మార్క్',
+  'Bridal consultation': 'బ్రైడల్ కన్సల్టేషన్',
+  'Hallmarked gold': 'హాల్‌మార్క్ బంగారం',
   'Previous slide': 'ముందు స్లైడ్',
   'Next slide': 'తర్వాతి స్లైడ్',
 

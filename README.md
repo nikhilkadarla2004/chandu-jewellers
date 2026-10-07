@@ -47,3 +47,6 @@ After that, just edit the sheet. The website picks up the new rate on the next v
 - [ ] Full address + shop timings in `STORE`
 - [ ] Buy the domain and replace `https://chandujewellers.in` in `index.html`, `robots.txt` and `sitemap.xml`
 - [ ] Create/claim the **Google Business Profile** and paste the review link in `STORE.googleReviews`
+
+## Photo credits
+Bridal hero photos are from Unsplash (free under the Unsplash License, no attribution required). Product photos are stock placeholders.

@@ -67,8 +67,10 @@
 
   // ===== Hero carousel =====
   (function hero() {
-    var heroEl = $('.hero-cinema');
-    var slides = $$('.hero-slide');
+    var heroEl = $('.hero-lux');
+    var slides = $$('.hl-slide');
+    var imgs = $$('.arch-img');
+    var nowEl = $('#heroNow');
     var dotsWrap = $('.hero-dots');
     var progress = $('.hero-progress span');
     if (!slides.length) return;
@@ -92,18 +94,23 @@
     });
 
     var current = 0, timer = null, ms = 6500;
-    loadBg(slides[0]);
-    loadBg(slides[1]);
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    $('#heroTotal').textContent = pad(slides.length);
+    loadBg(imgs[0]);
+    loadBg(imgs[1]);
 
     function go(index) {
       var next = (index + slides.length) % slides.length;
       if (next === current) return;
-      loadBg(slides[next]);
-      loadBg(slides[(next + 1) % slides.length]);
-      slides[current].classList.remove('active');
-      dots[current].classList.remove('active');
-      slides[next].classList.add('active');
-      dots[next].classList.add('active');
+      loadBg(imgs[next]);
+      loadBg(imgs[(next + 1) % imgs.length]);
+      [slides, imgs, dots].forEach(function (set) {
+        set[current].classList.remove('active');
+        set[next].classList.add('active');
+      });
+      slides[current].setAttribute('aria-hidden', 'true');
+      slides[next].setAttribute('aria-hidden', 'false');
+      nowEl.textContent = pad(next + 1);
       current = next;
       restartProgress();
     }
@@ -143,6 +150,17 @@
       }
     });
     document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+
+    // Gentle depth on desktop: the arch drifts with the pointer
+    var visual = $('.hero-lux-visual');
+    if (!reduceMotion && window.matchMedia('(hover: hover) and (min-width: 961px)').matches) {
+      heroEl.addEventListener('mousemove', function (e) {
+        var r = heroEl.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        visual.style.setProperty('--px', (x * 14).toFixed(1) + 'px');
+        visual.style.setProperty('--py', (y * 10).toFixed(1) + 'px');
+      });
+    }
 
     // Only animate while the hero is on screen
     new IntersectionObserver(function (entries) {
@@ -547,6 +565,12 @@
       rateBoard.innerHTML = cells.map(function (c) {
         return '<div class="rate-cell"><span class="rate-k">' + c[0] + '</span><span class="rate-v">' + inr(c[2]) + '<small>/g</small></span><span class="rate-s">' + c[1] + '</span></div>';
       }).join('') + '<p class="rate-updated">' + note + '</p>';
+      var heroRate = $('#heroRate');
+      if (heroRate && rates.gold22) {
+        heroRate.innerHTML = '<span class="fc-k">' + (live ? '<span class="live-dot" aria-hidden="true"></span>' + t('Live') : t('Today')) +
+          ' · 22K</span><span class="fc-v">' + inr(rates.gold22) + '<small>/g</small></span>';
+        heroRate.classList.add('has-rate');
+      }
       if (mini && rates.gold22) {
         mini.classList.add('has-rate');
         mini.innerHTML = (live ? '<span class="live-dot" aria-hidden="true"></span>' + t('Live') : t('Today')) +
@@ -755,7 +779,7 @@
   var originals = [];
   var SKIP = { SCRIPT: 1, STYLE: 1, SVG: 1, NOSCRIPT: 1, TEXTAREA: 1 };
   var DYNAMIC = '#jeweleryGrid, #filterTabs, #categoryShowcase, #featuredCarousel, #rateBoard, #calcResult, #wishList, ' +
-    '#visitHours, #rateMini, #categoryViewHeading, #qvCat, #qvTitle, #qvMetal, #qvDesc, #qvWish, #toast, #year';
+    '#visitHours, #rateMini, #heroRate, #categoryViewHeading, #qvCat, #qvTitle, #qvMetal, #qvDesc, #qvWish, #toast, #year';
   function norm(x) { return x.replace(/\s+/g, ' ').trim(); }
   function translateTree(el) {
     if (el.nodeType === 3) {

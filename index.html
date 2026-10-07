@@ -23,8 +23,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="images/hero/hero-1-sm.webp" media="(max-width: 960px)">
-  <link rel="preload" as="image" href="images/hero/hero-1.webp" media="(min-width: 961px)">
+  <link rel="preload" as="image" href="images/hero2/bride-1-sm.webp" media="(max-width: 960px)">
+  <link rel="preload" as="image" href="images/hero2/bride-1.webp" media="(min-width: 961px)">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/features.css">
 
@@ -109,12 +109,15 @@
   </nav>
 
   <main id="main">
-  <!-- Hero -->
-  <section id="home" class="hero-cinema" aria-roledescription="carousel" aria-label="Highlights">
-    <div class="hero-slides">
-      <div class="hero-slide active" data-bg="images/hero/hero-1">
-        <div class="hero-slide-overlay"></div>
-        <div class="hero-slide-content">
+  <!-- Hero: editorial split with arched photo frame -->
+  <section id="home" class="hero-lux" aria-roledescription="carousel" aria-label="Highlights">
+    <div class="hero-lux-bg" aria-hidden="true">
+      <span class="halo halo-1"></span><span class="halo halo-2"></span><span class="halo halo-3"></span>
+      <span class="glints"></span>
+    </div>
+    <div class="container hero-lux-inner">
+      <div class="hero-lux-copy">
+        <div class="hl-slide active" aria-hidden="false">
           <span class="hero-brand-mark">Chandu Jewellers</span>
           <p class="hero-eyebrow">Karimnagar · Since 1996</p>
           <h1 class="hero-title">Elegance <em>Reimagined</em></h1>
@@ -124,11 +127,7 @@
             <a href="#appointment" class="btn-cinema btn-cinema-ghost">Book a Visit</a>
           </div>
         </div>
-      </div>
-
-      <div class="hero-slide bride" data-bg="images/bride/bride-1">
-        <div class="hero-slide-overlay"></div>
-        <div class="hero-slide-content hero-slide-content-right">
+        <div class="hl-slide" aria-hidden="true">
           <span class="hero-brand-mark">The Bridal Story</span>
           <p class="hero-eyebrow">Adorned in Heritage</p>
           <h2 class="hero-title">Every Bride. <em>Her Story.</em></h2>
@@ -138,13 +137,9 @@
             <a href="#explore" class="btn-cinema btn-cinema-ghost">View Collection</a>
           </div>
         </div>
-      </div>
-
-      <div class="hero-slide" data-bg="images/hero/hero-2">
-        <div class="hero-slide-overlay"></div>
-        <div class="hero-slide-content">
-          <span class="hero-brand-mark">Chandu Jewellers</span>
-          <p class="hero-eyebrow">Today's Gold Rate</p>
+        <div class="hl-slide" aria-hidden="true">
+          <span class="hero-brand-mark">Today's Gold Rate</span>
+          <p class="hero-eyebrow">Transparent Pricing</p>
           <h2 class="hero-title">Know the <em>Price</em></h2>
           <p class="hero-tagline">Check today's rate and estimate any piece — gold value, making charges and GST, all laid out.</p>
           <div class="hero-actions">
@@ -152,55 +147,9 @@
             <a href="#guide" class="btn-cinema btn-cinema-ghost">How Pricing Works</a>
           </div>
         </div>
-      </div>
-
-      <div class="hero-slide bride" data-bg="images/bride/bride-2">
-        <div class="hero-slide-overlay"></div>
-        <div class="hero-slide-content hero-slide-content-right">
-          <span class="hero-brand-mark">The Moment</span>
-          <p class="hero-eyebrow">When She Says Yes</p>
-          <h2 class="hero-title">Worn With <em>Grace</em></h2>
-          <p class="hero-tagline">Crafted to honour tradition, designed to celebrate her. Bridal sets that become heirlooms.</p>
-          <div class="hero-actions">
-            <a href="#explore" class="btn-cinema btn-cinema-primary">Explore the Edit</a>
-            <a href="#about" class="btn-cinema btn-cinema-ghost">Our Story</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-slide" data-bg="images/hero/hero-3">
-        <div class="hero-slide-overlay"></div>
-        <div class="hero-slide-content">
-          <span class="hero-brand-mark">Chandu Jewellers</span>
-          <p class="hero-eyebrow">Diamond Atelier</p>
-          <h2 class="hero-title">Brilliance <em>Eternal</em></h2>
-          <p class="hero-tagline">Certified diamonds, expertly set in 18kt gold — radiance you can wear every day.</p>
-          <div class="hero-actions">
-            <a href="#explore" class="btn-cinema btn-cinema-primary">Discover Diamonds</a>
-            <a href="#guide" class="btn-cinema btn-cinema-ghost">Diamond Guide</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-slide bride" data-bg="images/bride/bride-3">
-        <div class="hero-slide-overlay"></div>
-        <div class="hero-slide-content hero-slide-content-right">
-          <span class="hero-brand-mark">Radiance</span>
-          <p class="hero-eyebrow">A Legacy in Light</p>
-          <h2 class="hero-title">Diamonds <em>Worn</em></h2>
-          <p class="hero-tagline">She doesn't just wear jewellery — she carries the light of generations before her.</p>
-          <div class="hero-actions">
-            <a href="#explore" class="btn-cinema btn-cinema-primary">View Diamond Pieces</a>
-            <a href="#visit" class="btn-cinema btn-cinema-ghost">Visit Store</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-slide" data-bg="images/hero/hero-4">
-        <div class="hero-slide-overlay"></div>
-        <div class="hero-slide-content">
-          <span class="hero-brand-mark">Chandu Jewellers</span>
-          <p class="hero-eyebrow">Heritage Gold</p>
+        <div class="hl-slide" aria-hidden="true">
+          <span class="hero-brand-mark">Heritage Gold</span>
+          <p class="hero-eyebrow">Hallmarked with HUID</p>
           <h2 class="hero-title">Pure. <em>Timeless.</em></h2>
           <p class="hero-tagline">BIS-hallmarked 22kt gold with a HUID on every piece — handcrafted in the Karimnagar tradition.</p>
           <div class="hero-actions">
@@ -208,11 +157,7 @@
             <a href="#guide" class="btn-cinema btn-cinema-ghost">What is HUID?</a>
           </div>
         </div>
-      </div>
-
-      <div class="hero-slide bride" data-bg="images/bride/bride-4">
-        <div class="hero-slide-overlay"></div>
-        <div class="hero-slide-content hero-slide-content-right">
+        <div class="hl-slide" aria-hidden="true">
           <span class="hero-brand-mark">Heirloom</span>
           <p class="hero-eyebrow">Passed Down. Worn Forward.</p>
           <h2 class="hero-title">A Legacy <em>in Gold</em></h2>
@@ -222,11 +167,7 @@
             <a href="#visit" class="btn-cinema btn-cinema-ghost">Visit Karimnagar</a>
           </div>
         </div>
-      </div>
-
-      <div class="hero-slide bride" data-bg="images/bride/bride-5">
-        <div class="hero-slide-overlay"></div>
-        <div class="hero-slide-content hero-slide-content-right">
+        <div class="hl-slide" aria-hidden="true">
           <span class="hero-brand-mark">Forever</span>
           <p class="hero-eyebrow">The Wedding Day</p>
           <h2 class="hero-title">Yours, <em>Always</em></h2>
@@ -236,18 +177,45 @@
             <a href="#visit" class="btn-cinema btn-cinema-ghost">Visit Us</a>
           </div>
         </div>
+        <div class="hero-lux-foot">
+          <div class="hero-lux-nav">
+            <button class="hero-arrow hero-arrow-prev" aria-label="Previous slide">‹</button>
+            <span class="hero-count"><b id="heroNow">01</b> / <span id="heroTotal">06</span></span>
+            <div class="hero-progress"><span></span></div>
+            <button class="hero-arrow hero-arrow-next" aria-label="Next slide">›</button>
+          </div>
+          <div class="hero-dots" role="tablist" aria-label="Choose slide"></div>
+        </div>
+      </div>
+
+      <div class="hero-lux-visual">
+        <div class="arch-outline" aria-hidden="true"></div>
+        <div class="arch">
+          <div class="arch-img active" data-bg="images/hero2/bride-1" role="img" aria-label="Bride in a red silk saree wearing a layered gold necklace"></div>
+          <div class="arch-img" data-bg="images/hero2/bride-2" role="img" aria-label="Bride in red lehenga with gold choker, maang tikka and nath"></div>
+          <div class="arch-img" data-bg="images/hero/hero-2" role="img" aria-label="Gold chain with an emerald-cut pendant"></div>
+          <div class="arch-img" data-bg="images/hero2/bride-3" role="img" aria-label="Bride in profile wearing a gold nath and jhumkas"></div>
+          <div class="arch-img" data-bg="images/hero2/bride-4" role="img" aria-label="Bride in a red bridal lehenga with kundan jewellery and mehendi"></div>
+          <div class="arch-img" data-bg="images/hero2/bride-5" role="img" aria-label="Smiling bride in a red saree with gold necklaces and bangles"></div>
+          <div class="arch-sheen" aria-hidden="true"></div>
+        </div>
+        <svg class="seal" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="sealPath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+          <circle cx="100" cy="100" r="96" class="seal-ring"/>
+          <text><textPath href="#sealPath">CHANDU JEWELLERS · SINCE 1996 · KARIMNAGAR ·</textPath></text>
+          <image href="images/icon-192.png" x="62" y="62" width="76" height="76" clip-path="circle(38px at 38px 38px)"/>
+        </svg>
+        <div class="float-card fc-rate" id="heroRate">
+          <span class="fc-k">BIS · HUID</span>
+          <span class="fc-v">Hallmarked gold</span>
+        </div>
+        <div class="float-card fc-thumb">
+          <img src="images/featured/item-1.webp" alt="" width="64" height="64">
+          <span><b>1:1</b> Bridal consultation</span>
+        </div>
       </div>
     </div>
-
-    <div class="hero-dots" role="tablist" aria-label="Choose slide"></div>
-    <button class="hero-arrow hero-arrow-prev" aria-label="Previous slide">‹</button>
-    <button class="hero-arrow hero-arrow-next" aria-label="Next slide">›</button>
-    <div class="hero-progress"><span></span></div>
-
-    <div class="hero-scroll-cue">
-      <span>Scroll to discover</span>
-      <div class="scroll-line"></div>
-    </div>
+    <a href="#categories" class="hero-scroll-cue"><span>Scroll to discover</span><div class="scroll-line"></div></a>
   </section>
 
   <!-- Marquee -->

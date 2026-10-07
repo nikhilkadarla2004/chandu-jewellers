@@ -1,7 +1,7 @@
 // Offline support: pages and code are network-first (always fresh when online),
 // images are cache-first (fast repeat visits). Bump VERSION to force a refresh.
-var VERSION = 'cj-v2';
-var CORE = ['./', 'index.html', 'css/style.css', 'css/features.css', 'js/data.js', 'js/i18n-te.js', 'js/main.js', 'images/icon-192.png', 'images/hero/hero-1-sm.webp'];
+var VERSION = 'cj-v3';
+var CORE = ['./', 'index.html', 'css/style.css', 'css/features.css', 'js/data.js', 'js/i18n-te.js', 'js/main.js', 'images/icon-192.png', 'images/hero2/bride-1-sm.webp'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
