@@ -193,8 +193,13 @@
   var ticking = false;
   function onScroll() {
     var y = window.scrollY;
-    if (mainNav) mainNav.classList.toggle('scrolled', y > 80);
-    if (backToTop) backToTop.classList.toggle('visible', y > 600);
+    // Hysteresis (on past 80px, off above 40px) so the state can't flicker at the boundary
+    if (mainNav) {
+      var on = mainNav.classList.contains('scrolled');
+      if (!on && y > 80) mainNav.classList.add('scrolled');
+      else if (on && y < 40) mainNav.classList.remove('scrolled');
+    }
+    if (backToTop && backToTop.classList.contains('visible') !== y > 600) backToTop.classList.toggle('visible', y > 600);
     var pos = y + 140;
     sections.forEach(function (s) {
       if (pos >= s.offsetTop && pos < s.offsetTop + s.offsetHeight) {

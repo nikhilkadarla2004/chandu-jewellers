@@ -29,17 +29,19 @@ section[id], footer[id] { scroll-margin-top: 88px; }
 .rate-mini strong { color: var(--gold-bright); font-weight: 500; }
 
 /* ---------- Nav ---------- */
-.main-nav { transition: padding 0.3s ease, box-shadow 0.3s ease, background 0.3s ease; }
+.main-nav { transition: box-shadow 0.3s ease, background 0.3s ease; }
 .main-nav.scrolled {
-  padding: 0;
   background: rgba(250, 246, 238, 0.92);
   backdrop-filter: saturate(1.4) blur(12px);
   -webkit-backdrop-filter: saturate(1.4) blur(12px);
   box-shadow: 0 6px 24px rgba(44, 38, 32, 0.08);
 }
-.main-nav.scrolled .nav-inner { padding-top: 10px; padding-bottom: 10px; }
-.main-nav.scrolled .logo-img { height: 44px; width: 44px; }
-.logo-img { transition: width 0.3s, height 0.3s; object-position: center; }
+/* Header height must never change on scroll: a height change shifts the page, which flips the
+   threshold back and makes the header shake. Only paint-level effects (shadow, blur, transform) here. */
+.main-nav.scrolled .logo-img { transform: scale(0.86); }
+.logo-img { transition: transform 0.3s var(--ease-lux); object-position: center; }
+.main-nav { overflow-anchor: none; }
+.nav-links a.active { color: var(--burgundy); }
 .nav-inner { position: relative; }
 .nav-actions { display: flex; align-items: center; gap: 6px; }
 .icon-btn {
