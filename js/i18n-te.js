@@ -240,7 +240,7 @@ var I18N_TE = {
 
   // ----- Visit -----
   'Our Karimnagar Store': 'మా కరీంనగర్ షాప్',
-  'Karimnagar, Telangana': 'కరీంనగర్, తెలంగాణ',
+  'Rekurthi, Hanuman Nagar, Road No. 2, Karimnagar, Telangana, India': 'రేకుర్తి, హనుమాన్ నగర్, రోడ్ నెం. 2, కరీంనగర్, తెలంగాణ, భారతదేశం',
   'Get Directions': 'దారి చూపించు',
   'Call Us': 'కాల్ చేయండి',
   '★ Google Reviews': '★ గూగుల్ రివ్యూలు',
