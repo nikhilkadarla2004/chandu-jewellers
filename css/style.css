@@ -192,6 +192,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.15;
 .appointment-perks { list-style: none; margin-top: 16px; }
 .appointment-perks li { display: flex; gap: 10px; padding: 5px 0; font-size: 0.92rem; }
 .appointment-perks li span { color: var(--gold-text); }
+.video-cta { margin-top: 14px; }
 .appointment-photo { display: none; }
 .appointment-form { background: var(--ivory); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px; align-self: start; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }

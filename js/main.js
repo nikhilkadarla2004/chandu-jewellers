@@ -408,7 +408,9 @@
   $('#qvWish').addEventListener('click', function () { if (qvItem) toggleWish(qvItem.id); });
   $('#qvShare').addEventListener('click', function () {
     if (!qvItem) return;
-    var url = location.href.split('#')[0] + '#piece-' + qvItem.id;
+    // Share the public address even when the page is opened from a local copy
+    var canonical = $('link[rel="canonical"]');
+    var url = (canonical ? canonical.href : location.href.split('#')[0]) + '#piece-' + qvItem.id;
     var payload = { title: qvItem.name + ' · Chandu Jewellers', text: 'Look at this ' + qvItem.name + ' from Chandu Jewellers, Karimnagar', url: url };
     if (navigator.share) navigator.share(payload).catch(function () {});
     else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast(t('Link copied')); });

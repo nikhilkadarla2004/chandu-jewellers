@@ -237,7 +237,7 @@ var I18N_TE = {
   "What you see here is a small glimpse. Visit our store to see the full collection and get honest advice — or send us a WhatsApp and we'll show you pieces on a video call.":
     'ఇక్కడ చూస్తున్నది కొంత మాత్రమే. పూర్తి కలెక్షన్ చూడటానికి, నిజాయితీగా సలహా పొందటానికి మా షాప్‌కి రండి — లేదా WhatsApp చేయండి, వీడియో కాల్‌లో నగలు చూపిస్తాం.',
   'Visit the Store': 'షాప్‌కి రండి',
-  'Video-call shopping': 'వీడియో కాల్ షాపింగ్',
+  'Shop on video call': 'వీడియో కాల్‌లో షాపింగ్',
 
   // ----- Visit -----
   'Our Karimnagar Store': 'మా కరీంనగర్ షాప్',
