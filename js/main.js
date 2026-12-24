@@ -183,7 +183,7 @@
   }
 
   function cardHtml(item) {
-    return '<article class="jewelery-card" data-id="' + item.id + '">' +
+    return '<article class="jewelery-card' + (item.own ? ' is-own' : '') + '" data-id="' + item.id + '">' +
       '<div class="jewelery-card-image">' +
         '<img src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(pf(item, 'name')) + '" loading="lazy" decoding="async">' +
         '<button class="wish-btn" data-wish="' + item.id + '" aria-label="Save to wishlist">' + heartSvg + '</button>' +
@@ -359,6 +359,7 @@
     if (!item) return;
     qvItem = item;
     if (list) qvList = list;
+    zoom.classList.toggle('is-own', !!item.own);
     $('#qvImg').src = item.image;
     $('#qvImg').alt = pf(item, 'name');
     $('#qvCat').textContent = catLabel(item.category);

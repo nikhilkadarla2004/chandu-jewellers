@@ -142,6 +142,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.15;
 .jewelery-card-image { position: relative; aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; background: var(--sand); }
 .jewelery-card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease); }
 .jewelery-card:hover img { transform: scale(1.06); }
+.jewelery-card.is-own img, .qv-zoom.is-own img { object-fit: contain; }
 .wish-btn { position: absolute; top: 8px; right: 8px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.92); }
 .wish-btn svg { fill: none; stroke: var(--ink); stroke-width: 1.6; }
 .wish-btn.on svg { fill: var(--burgundy); stroke: var(--burgundy); }

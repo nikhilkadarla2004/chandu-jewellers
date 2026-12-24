@@ -77,6 +77,23 @@ var CATEGORIES_TE = {
    tags            → words people might search for (bridal, daily wear, gift…)
    Photos: square, ~900px, in images/catalog/. */
 var JEWELERY_DATA = [
+  // Our own pieces (own: true shows the whole photo, uncropped). Weights are from the shop's Instagram captions.
+  {
+    id: 15, name: 'Long Haram', category: 'harams', featured: true, own: true,
+    image: 'images/shop/long-haram.webp', metal: '22K (916) gold · 75 g',
+    desc: 'A long haram of mango motifs with a Lakshmi pendant. One of our own pieces.',
+    name_te: 'పొడవాటి హారం', metal_te: '22K (916) బంగారం · 75 గ్రా',
+    desc_te: 'మామిడి పిందె డిజైన్, లక్ష్మీదేవి లాకెట్‌తో పొడవాటి హారం. మా సొంత నగ.',
+    tags: ['bridal', 'wedding', 'traditional', 'temple', 'lakshmi']
+  },
+  {
+    id: 16, name: 'Gold Chain with Beads', category: 'chains', featured: true, own: true,
+    image: 'images/shop/gold-chain-beads.webp', metal: '22K (916) gold · 24 g',
+    desc: 'A gold chain set with three textured beads. One of our own pieces.',
+    name_te: 'గుండ్ల బంగారు చైన్', metal_te: '22K (916) బంగారం · 24 గ్రా',
+    desc_te: 'మూడు గుండ్లతో బంగారు చైన్. మా సొంత నగ.',
+    tags: ['daily wear', 'traditional']
+  },
   {
     id: 1, name: 'Diamond Halo Ring', category: 'rings', featured: true,
     image: 'images/featured/item-1.webp', metal: 'Gold with diamonds',
