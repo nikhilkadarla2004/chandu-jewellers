@@ -54,37 +54,61 @@
   }
   var yearEl = $('#year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
-  // ===== Hero photos: slow cross-fade =====
+  // ===== Home banner: 3D necklace first, then photos =====
   (function hero() {
     var imgs = $$('.arch-img');
     var dotsWrap = $('.hero-dots');
     if (!imgs.length || !dotsWrap) return;
+    var necklace = window.CJNecklace, neckSlide = null;
+    if (necklace) {
+      neckSlide = document.createElement('div');
+      neckSlide.className = 'arch-img neck-slide';
+      necklace.canvas.setAttribute('role', 'img');
+      necklace.canvas.setAttribute('aria-label', '3D illustration of pearls coming together into a necklace');
+      var note = document.createElement('span');
+      note.className = 'neck-note';
+      note.textContent = '3D illustration';
+      neckSlide.appendChild(necklace.canvas);
+      neckSlide.appendChild(note);
+      imgs[0].classList.remove('active');
+      neckSlide.classList.add('active');
+      imgs[0].parentNode.insertBefore(neckSlide, imgs[0]);
+      imgs.unshift(neckSlide);
+      // if the graphics context is lost, fall back to the first photo
+      necklace.canvas.addEventListener('webglcontextlost', function () { go(1); dots[0].hidden = true; });
+    }
     var small = window.matchMedia('(max-width: 899px)').matches;
     function load(el) {
-      if (el.dataset.loaded) return;
+      if (!el.getAttribute('data-bg') || el.dataset.loaded) return;
       el.style.backgroundImage = "url('" + el.getAttribute('data-bg') + (small ? '-sm' : '') + ".webp')";
       el.dataset.loaded = '1';
     }
     var current = 0, timer = null;
-    var dots = imgs.map(function (_, i) {
+    var dots = imgs.map(function (el, i) {
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'hero-dot' + (i === 0 ? ' active' : '');
-      b.setAttribute('aria-label', 'Photo ' + (i + 1));
+      b.setAttribute('aria-label', el === neckSlide ? '3D necklace' : 'Photo ' + (necklace ? i : i + 1));
       b.addEventListener('click', function () { clearInterval(timer); go(i); });
       dotsWrap.appendChild(b);
       return b;
     });
     function go(n) {
       load(imgs[n]);
-      load(imgs[(n + 1) % imgs.length]);
       imgs[current].classList.remove('active'); dots[current].classList.remove('active');
       imgs[n].classList.add('active'); dots[n].classList.add('active');
+      if (necklace) {
+        if (imgs[n] === neckSlide) necklace.show();
+        else necklace.hide();
+      }
       current = n;
     }
-    load(imgs[0]);
-    load(imgs[1]);
-    if (!reduceMotion) timer = setInterval(function () { if (!document.hidden) go((current + 1) % imgs.length); }, 6000);
+    if (necklace) necklace.show();
+    else {
+      load(imgs[0]);
+      load(imgs[1]);
+      if (!reduceMotion) timer = setInterval(function () { if (!document.hidden) go((current + 1) % imgs.length); }, 6000);
+    }
   })();
 
   // ===== Header: mobile menu, shadow on scroll, active link =====

@@ -4,6 +4,9 @@
 var I18N_TE = {
   // ----- Added in the 2026 redesign -----
   'Pieces shown with a weight are our own. Other photos are for illustration.': 'బరువు చూపిన నగలు మా సొంతవి. మిగతా ఫోటోలు ఉదాహరణ కోసం మాత్రమే.',
+  '3D illustration': '3D చిత్రణ',
+  '3D necklace': '3D హారం',
+  '3D illustration of pearls coming together into a necklace': 'ముత్యాలు కలిసి హారంగా మారే 3D చిత్రణ',
   'Find your piece': 'మీకు నచ్చిన నగ ఎంచుకోండి',
   'Family store since 1996': '1996 నుండి కుటుంబ షాప్',
   'Choose photo': 'ఫోటో ఎంచుకోండి',
