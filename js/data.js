@@ -10,8 +10,8 @@ var STORE = {
   phoneDisplay: '79812 33951',
   city: 'Karimnagar',
   state: 'Telangana',
-  address: 'Rekurthi, Hanuman Nagar, Road No. 2, Karimnagar, Telangana 505451, India', // TODO: confirm the spelling of Rekurthi; add a landmark
-  mapsQuery: 'Chandu Jewellers, Road No. 2, Hanuman Nagar, Rekurthi, Karimnagar, Telangana 505451', // what Google Maps searches for; exact address works best
+  address: 'Rekurti, Hanuman Nagar, Road No. 2, Karimnagar, Telangana 505451, India',
+  mapsQuery: 'Chandu Jewellers, Road No. 2, Hanuman Nagar, Rekurti, Karimnagar, Telangana 505451', // what Google Maps searches for; exact address works best
   hours: ['Open all days, 9 AM – 10 PM (closed on a few festival days)'],
   hours_te: ['ప్రతిరోజూ ఉదయం 9 – రాత్రి 10 (కొన్ని పండుగ రోజుల్లో సెలవు)'], // same in Telugu
   instagram: 'https://instagram.com/chandujewellers1996',
