@@ -2,7 +2,8 @@
    the necklace in the home banner and the pendant that assembles as you scroll.
    Every piece is a flat square shaded to look solid; positions are worked out here each frame.
    They are illustrations, not photos of real pieces.
-   window.CJNecklace is null when WebGL is not available, and the banner then shows photos only. */
+   window.CJNecklace is null when WebGL is not available, and the banner then shows photos only.
+   On capable devices js/necklace3d.js (three.js) is fetched afterwards and takes over both scenes. */
 (function () {
   'use strict';
 
@@ -282,7 +283,8 @@
       still: still,
       show: function () { shown = true; if (!still && !scrolled) clock = 0; requestAnimationFrame(function () { draw(); refresh(); }); },
       hide: function () { shown = false; halt(); },
-      progress: function (p) { if (!still) target = p * (END + 0.4); }
+      progress: function (p) { if (!still) target = p * (END + 0.4); },
+      at: function () { return clock; }
     };
   }
 
@@ -363,39 +365,77 @@
     }
   }
 
-  var necklace = createScene({ build: buildNecklace, end: 6.2, fit: function (phone) {
-    // on phones the shop name and buttons cover the lower part of the banner, so sit higher
-    return phone ? { top: 0.035, tall: 0.52, wide: 0.92, w: 2.35, h: 2.95, lift: 0.14 }
-                 : { top: 0.1, tall: 0.82, wide: 0.84, w: 2.35, h: 2.95, lift: 0.14 };
-  } });
+  var models = {
+    necklace: { build: buildNecklace, end: 6.2, fit: function (phone) {
+      // on phones the shop name and buttons cover the lower part of the banner, so sit higher
+      return phone ? { top: 0.035, tall: 0.52, wide: 0.92, w: 2.35, h: 2.95, lift: 0.14 }
+                   : { top: 0.1, tall: 0.82, wide: 0.84, w: 2.35, h: 2.95, lift: 0.14 };
+    } },
+    pendant: { build: buildPendant, end: 6.0, scrolled: true, fit: function () {
+      return { top: 0.02, tall: 0.96, wide: 0.94, w: 2.5, h: 3.3, lift: -0.2 };
+    } }
+  };
+  var necklace = createScene(models.necklace);
   window.CJNecklace = necklace;
+  if (!necklace) return;
+
+  // The scenes on the page now. js/necklace3d.js swaps in its own, and can hand them back.
+  var live = { necklace: necklace, pendant: null }, onScroll = function () {};
+  window.CJScenes = {
+    mats: { GOLD: GOLD, PEARL: PEARL, RUBY: RUBY, EMERALD: EMERALD, DIAMOND: DIAMOND, CUP: CUP, PLATE: PLATE },
+    models: models,
+    still: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    get: function (name) { return live[name]; },
+    swap: function (name, scene) {
+      var old = live[name];
+      if (!old || !scene || old === scene || !old.canvas.parentNode) return false;
+      ['role', 'aria-label'].forEach(function (a) { if (old.canvas.hasAttribute(a)) scene.canvas.setAttribute(a, old.canvas.getAttribute(a)); });
+      old.canvas.parentNode.replaceChild(scene.canvas, old.canvas);
+      old.hide();
+      live[name] = scene;
+      scene.show();
+      onScroll();
+      return true;
+    }
+  };
 
   // ---------- Scroll section: the pendant comes together ----------
   var section = document.getElementById('assembly');
-  if (!section || !necklace) return;
-  var pendant = createScene({ build: buildPendant, end: 6.0, fit: function () {
-    return { top: 0.02, tall: 0.96, wide: 0.94, w: 2.5, h: 3.3, lift: -0.2 };
-  } }, true);
-  if (!pendant) return;
-  var stage = section.querySelector('.assembly-stage');
-  var steps = section.querySelectorAll('.assembly-step');
-  pendant.canvas.setAttribute('role', 'img');
-  pendant.canvas.setAttribute('aria-label', '3D illustration of stones setting into a gold pendant');
-  stage.appendChild(pendant.canvas);
-  section.hidden = false;
-  if (pendant.still) section.classList.add('is-still');
-  function onScroll() {
-    var box = section.getBoundingClientRect(), pin = section.querySelector('.assembly-pin');
-    var room = box.height - pin.offsetHeight;
-    var p = room > 0 ? Math.min(1, Math.max(0, ((parseFloat(getComputedStyle(pin).top) || 0) - box.top) / room)) : 1;
-    if (pendant.still) p = 1;
-    p = Math.min(1, p / 0.88); // hold the finished piece for a moment before moving on
-    pendant.progress(p);
-    var now = p < 0.3 ? 0 : p < 0.7 ? 1 : p < 0.93 ? 2 : 3;
-    Array.prototype.forEach.call(steps, function (el, i) { el.classList.toggle('active', i === now); });
+  var pendant = section ? createScene(models.pendant, true) : null;
+  if (pendant) {
+    live.pendant = pendant;
+    var stage = section.querySelector('.assembly-stage');
+    var steps = section.querySelectorAll('.assembly-step');
+    pendant.canvas.setAttribute('role', 'img');
+    pendant.canvas.setAttribute('aria-label', '3D illustration of stones setting into a gold pendant');
+    stage.appendChild(pendant.canvas);
+    section.hidden = false;
+    if (pendant.still) section.classList.add('is-still');
+    onScroll = function () {
+      var box = section.getBoundingClientRect(), pin = section.querySelector('.assembly-pin');
+      var room = box.height - pin.offsetHeight;
+      var p = room > 0 ? Math.min(1, Math.max(0, ((parseFloat(getComputedStyle(pin).top) || 0) - box.top) / room)) : 1;
+      if (pendant.still) p = 1;
+      p = Math.min(1, p / 0.88); // hold the finished piece for a moment before moving on
+      live.pendant.progress(p);
+      var now = p < 0.3 ? 0 : p < 0.7 ? 1 : p < 0.93 ? 2 : 3;
+      Array.prototype.forEach.call(steps, function (el, i) { el.classList.toggle('active', i === now); });
+    };
+    window.addEventListener('scroll', function () { onScroll(); }, { passive: true });
+    window.addEventListener('resize', function () { onScroll(); });
+    onScroll();
+    pendant.show();
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  onScroll();
-  pendant.show();
+
+  // ---------- Real 3D (three.js, about 170 KB compressed): fetched only once the page is usable ----------
+  function upgrade() {
+    var c = navigator.connection || {};
+    if (/[?&]3d=off/.test(location.search) || !window.WebGL2RenderingContext) return;
+    if (c.saveData || /2g/.test(c.effectiveType || '') || (navigator.deviceMemory && navigator.deviceMemory < 3)) return;
+    var s = document.createElement('script');
+    s.type = 'module'; s.src = 'js/necklace3d.js';
+    document.head.appendChild(s);
+  }
+  function later() { (window.requestIdleCallback || function (f) { setTimeout(f, 600); })(upgrade, { timeout: 2500 }); }
+  if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
 })();
