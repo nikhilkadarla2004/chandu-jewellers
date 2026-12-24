@@ -89,6 +89,19 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.15;
 .neck-slide:not(.active) { pointer-events: none; }
 .neck-note { position: absolute; left: 14px; top: 16px; font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(251, 248, 242, 0.6); pointer-events: none; }
 .arch::after { pointer-events: none; }
+.assembly { position: relative; height: 260vh; background: radial-gradient(60% 30% at 50% 50%, #5c1b2b 0%, #33101a 60%, #25090f 100%); background-color: #25090f; color: #fbf8f2; text-align: center; }
+.assembly[hidden] { display: none; }
+.assembly-pin { position: sticky; top: 68px; height: calc(100vh - 132px); height: calc(100svh - 132px); display: flex; flex-direction: column; align-items: center; padding: 20px 16px 12px; }
+.assembly h2 { color: #fbf8f2; margin: 0; }
+.assembly-stage { position: relative; flex: 1; width: 100%; max-width: 620px; min-height: 0; }
+.assembly-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.assembly-steps { display: grid; }
+.assembly-step { grid-area: 1 / 1; margin: 0; font-family: var(--serif, 'Cormorant Garamond', serif); font-size: 1.35rem; color: #e2cb9e; opacity: 0; transform: translateY(8px); transition: opacity 0.4s, transform 0.4s; }
+.assembly-step.active { opacity: 1; transform: none; }
+.assembly-note { margin: 6px 0 0; font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(251, 248, 242, 0.55); }
+.assembly.is-still { height: auto; }
+.assembly.is-still .assembly-pin { position: static; height: 80vh; }
+@media (min-width: 900px) { .assembly-pin { top: 76px; height: calc(100vh - 76px); } }
 .hero-dots { position: absolute; top: 12px; right: 12px; display: flex; z-index: 2; }
 .hero-dot { width: 24px; height: 24px; display: grid; place-items: center; }
 .hero-dot::before { content: ''; width: 7px; height: 7px; border-radius: 4px; background: rgba(255, 255, 255, 0.6); transition: width 0.3s; }

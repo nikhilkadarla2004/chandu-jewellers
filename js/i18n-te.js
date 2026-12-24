@@ -5,6 +5,13 @@ var I18N_TE = {
   // ----- Added in the 2026 redesign -----
   'Pieces shown with a weight are our own. Other photos are for illustration.': 'బరువు చూపిన నగలు మా సొంతవి. మిగతా ఫోటోలు ఉదాహరణ కోసం మాత్రమే.',
   '3D illustration': '3D చిత్రణ',
+  'Watch it come together': 'నగ రూపుదిద్దుకోవడం చూడండి',
+  'Gold takes shape': 'బంగారం ఆకారం దాల్చుతుంది',
+  'Stones find their seats': 'రాళ్ళు తమ స్థానాల్లో చేరతాయి',
+  'Pearls finish the piece': 'ముత్యాలతో నగ పూర్తవుతుంది',
+  'BIS-hallmarked gold · Since 1996': 'BIS హాల్‌మార్క్ బంగారం · 1996 నుండి',
+  '3D illustration · scroll up to take it apart': '3D చిత్రణ · విడదీయడానికి పైకి స్క్రోల్ చేయండి',
+  '3D illustration of stones setting into a gold pendant': 'బంగారు లాకెట్‌లో రాళ్ళు అమరే 3D చిత్రణ',
   '3D necklace': '3D హారం',
   '3D illustration of pearls coming together into a necklace': 'ముత్యాలు కలిసి హారంగా మారే 3D చిత్రణ',
   'Find your piece': 'మీకు నచ్చిన నగ ఎంచుకోండి',
