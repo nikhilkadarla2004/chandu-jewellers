@@ -2,6 +2,14 @@
    For text with bold/italic/links inside, the key is the inner HTML.
    To change a translation, edit the Telugu side only. */
 var I18N_TE = {
+  // ----- Added in the 2026 redesign -----
+  'Find your piece': 'మీకు నచ్చిన నగ ఎంచుకోండి',
+  'Family store since 1996': '1996 నుండి కుటుంబ షాప్',
+  'Choose photo': 'ఫోటో ఎంచుకోండి',
+  'Ask price': 'ధర అడగండి',
+  'piece': 'నగ',
+  'pieces': 'నగలు',
+  'You may also like': 'ఇవి కూడా నచ్చవచ్చు',
   // ----- Header / nav -----
   'Skip to content': 'కంటెంట్‌కి వెళ్ళండి',
   '✨ Wedding season is here — book a private bridal consultation at our Karimnagar store': '✨ పెళ్లిళ్ల సీజన్ వచ్చేసింది — మా కరీంనగర్ షాప్‌లో ప్రత్యేక బ్రైడల్ కన్సల్టేషన్ బుక్ చేసుకోండి',

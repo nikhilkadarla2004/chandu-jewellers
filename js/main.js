@@ -47,13 +47,6 @@
     toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
   }
 
-  // ===== Page loader =====
-  var pageLoader = $('#pageLoader');
-  function hideLoader() { if (pageLoader) pageLoader.classList.add('hidden'); }
-  if (document.readyState === 'complete') setTimeout(hideLoader, 300);
-  else window.addEventListener('load', function () { setTimeout(hideLoader, 300); });
-  setTimeout(hideLoader, 2000);
-
   // ===== Store details from data.js =====
   $$('[data-wa]').forEach(function (a) { a.href = waLink(a.getAttribute('data-wa')); a.target = '_blank'; a.rel = 'noopener'; });
   if (store.phone) {
@@ -61,173 +54,71 @@
   }
   var yearEl = $('#year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
-  $$('[data-count-from]').forEach(function (el) {
-    el.textContent = new Date().getFullYear() - Number(el.getAttribute('data-count-from'));
-  });
-
-  // ===== Hero carousel =====
+  // ===== Hero photos: slow cross-fade =====
   (function hero() {
-    var heroEl = $('.hero-lux');
-    var slides = $$('.hl-slide');
     var imgs = $$('.arch-img');
-    var nowEl = $('#heroNow');
     var dotsWrap = $('.hero-dots');
-    var progress = $('.hero-progress span');
-    if (!slides.length) return;
-
-    var small = window.matchMedia('(max-width: 960px)').matches;
-    function loadBg(slide) {
-      var base = slide.getAttribute('data-bg');
-      if (!base || slide.dataset.loaded) return;
-      slide.style.backgroundImage = "url('" + base + (small ? '-sm' : '') + ".webp')";
-      slide.dataset.loaded = '1';
+    if (!imgs.length || !dotsWrap) return;
+    var small = window.matchMedia('(max-width: 899px)').matches;
+    function load(el) {
+      if (el.dataset.loaded) return;
+      el.style.backgroundImage = "url('" + el.getAttribute('data-bg') + (small ? '-sm' : '') + ".webp')";
+      el.dataset.loaded = '1';
     }
-
-    var dots = slides.map(function (_, i) {
+    var current = 0, timer = null;
+    var dots = imgs.map(function (_, i) {
       var b = document.createElement('button');
+      b.type = 'button';
       b.className = 'hero-dot' + (i === 0 ? ' active' : '');
-      b.setAttribute('role', 'tab');
-      b.setAttribute('aria-label', 'Slide ' + (i + 1));
-      b.addEventListener('click', function () { go(i); start(); });
+      b.setAttribute('aria-label', 'Photo ' + (i + 1));
+      b.addEventListener('click', function () { clearInterval(timer); go(i); });
       dotsWrap.appendChild(b);
       return b;
     });
-
-    var current = 0, timer = null, ms = 6500;
-    function pad(n) { return (n < 10 ? '0' : '') + n; }
-    $('#heroTotal').textContent = pad(slides.length);
-    loadBg(imgs[0]);
-    loadBg(imgs[1]);
-
-    function go(index) {
-      var next = (index + slides.length) % slides.length;
-      if (next === current) return;
-      loadBg(imgs[next]);
-      loadBg(imgs[(next + 1) % imgs.length]);
-      [slides, imgs, dots].forEach(function (set) {
-        set[current].classList.remove('active');
-        set[next].classList.add('active');
-      });
-      slides[current].setAttribute('aria-hidden', 'true');
-      slides[next].setAttribute('aria-hidden', 'false');
-      nowEl.textContent = pad(next + 1);
-      current = next;
-      restartProgress();
+    function go(n) {
+      load(imgs[n]);
+      load(imgs[(n + 1) % imgs.length]);
+      imgs[current].classList.remove('active'); dots[current].classList.remove('active');
+      imgs[n].classList.add('active'); dots[n].classList.add('active');
+      current = n;
     }
-    function restartProgress() {
-      if (!progress) return;
-      progress.style.animation = 'none';
-      void progress.offsetWidth;
-      progress.style.animation = timer ? 'heroProgress ' + ms + 'ms linear forwards' : 'none';
-    }
-    function start() {
-      stop();
-      if (reduceMotion) return;
-      timer = setInterval(function () { go(current + 1); }, ms);
-      restartProgress();
-    }
-    function stop() {
-      if (timer) { clearInterval(timer); timer = null; }
-      restartProgress();
-    }
-
-    $('.hero-arrow-prev').addEventListener('click', function () { go(current - 1); start(); });
-    $('.hero-arrow-next').addEventListener('click', function () { go(current + 1); start(); });
-    heroEl.addEventListener('mouseenter', stop);
-    heroEl.addEventListener('mouseleave', start);
-    heroEl.addEventListener('focusin', stop);
-
-    var touchX = 0;
-    heroEl.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; }, { passive: true });
-    heroEl.addEventListener('touchend', function (e) {
-      var dx = e.changedTouches[0].clientX - touchX;
-      if (Math.abs(dx) > 50) { go(current + (dx < 0 ? 1 : -1)); start(); }
-    });
-    document.addEventListener('keydown', function (e) {
-      if (document.activeElement && heroEl.contains(document.activeElement)) {
-        if (e.key === 'ArrowRight') go(current + 1);
-        if (e.key === 'ArrowLeft') go(current - 1);
-      }
-    });
-    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
-
-    // Gentle depth on desktop: the arch drifts with the pointer
-    var visual = $('.hero-lux-visual');
-    if (!reduceMotion && window.matchMedia('(hover: hover) and (min-width: 961px)').matches) {
-      heroEl.addEventListener('mousemove', function (e) {
-        var r = heroEl.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-        visual.style.setProperty('--px', (x * 14).toFixed(1) + 'px');
-        visual.style.setProperty('--py', (y * 10).toFixed(1) + 'px');
-      });
-    }
-
-    // Only animate while the hero is on screen
-    new IntersectionObserver(function (entries) {
-      entries[0].isIntersecting ? start() : stop();
-    }).observe(heroEl);
+    load(imgs[0]);
+    load(imgs[1]);
+    if (!reduceMotion) timer = setInterval(function () { if (!document.hidden) go((current + 1) % imgs.length); }, 6000);
   })();
 
-  // ===== Nav: mobile toggle, shrink on scroll, active link =====
+  // ===== Header: mobile menu, shadow on scroll, active link =====
+  var header = $('#siteHeader');
   var navToggle = $('.nav-toggle');
   var navLinks = $('.nav-links');
-  var mainNav = $('.main-nav');
-  if (navToggle && navLinks) {
-    navToggle.addEventListener('click', function () {
-      var open = navLinks.classList.toggle('open');
-      navToggle.classList.toggle('active', open);
-      navToggle.setAttribute('aria-expanded', open);
-    });
-    $$('.nav-links a').forEach(function (a) {
-      a.addEventListener('click', function () {
-        navLinks.classList.remove('open');
-        navToggle.classList.remove('active');
-        navToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
+  function setMenu(open) {
+    navLinks.classList.toggle('open', open);
+    navToggle.classList.toggle('active', open);
+    navToggle.setAttribute('aria-expanded', open);
   }
+  navToggle.addEventListener('click', function () { setMenu(!navLinks.classList.contains('open')); });
+  $$('.nav-links a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  document.addEventListener('click', function (e) { if (!e.target.closest('#siteHeader')) setMenu(false); });
 
-  var sections = $$('section[id], footer[id]');
+  var sections = $$('main section[id]');
   var navAnchors = $$('.nav-links a');
   var backToTop = $('#backToTop');
   var ticking = false;
   function onScroll() {
     var y = window.scrollY;
-    // Hysteresis (on past 80px, off above 40px) so the state can't flicker at the boundary
-    if (mainNav) {
-      var on = mainNav.classList.contains('scrolled');
-      if (!on && y > 80) mainNav.classList.add('scrolled');
-      else if (on && y < 40) mainNav.classList.remove('scrolled');
-    }
-    if (backToTop && backToTop.classList.contains('visible') !== y > 600) backToTop.classList.toggle('visible', y > 600);
-    var pos = y + 140;
-    sections.forEach(function (s) {
-      if (pos >= s.offsetTop && pos < s.offsetTop + s.offsetHeight) {
-        navAnchors.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + s.id); });
-      }
-    });
+    header.classList.toggle('scrolled', y > 8);
+    backToTop.classList.toggle('visible', y > 900);
+    var active = '';
+    sections.forEach(function (s) { if (y + 160 >= s.offsetTop) active = s.id; });
+    navAnchors.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + active); });
     ticking = false;
   }
   window.addEventListener('scroll', function () {
     if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
   }, { passive: true });
   onScroll();
-  if (backToTop) backToTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-
-  // ===== Scroll reveal =====
-  var revealObserver = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('revealed');
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }) : null;
-  function observeReveal(root) {
-    $$('[data-reveal]:not(.revealed)', root).forEach(function (el) {
-      revealObserver ? revealObserver.observe(el) : el.classList.add('revealed');
-    });
-  }
+  backToTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
   // ===== Wishlist (saved in this browser) =====
   var WISH_KEY = 'cj-wishlist';
@@ -287,18 +178,20 @@
 
   var heartSvg = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3 4.5 6.6 4.5c2.1 0 3.5 1.2 4.4 2.6.9-1.4 2.3-2.6 4.4-2.6 3.6 0 5.4 3.7 3.8 6.9C19 15.6 12 20 12 20z"/></svg>';
 
-  function cardHtml(item, i) {
-    return '<article class="jewelery-card" data-id="' + item.id + '" data-reveal data-reveal-delay="' + (i % 4) + '">' +
+  function priceLink(item) {
+    return waLink('Hi, I\'m interested in the ' + item.name + ' (#' + item.id + ') from your website. Could you share today\'s price and weight options?');
+  }
+
+  function cardHtml(item) {
+    return '<article class="jewelery-card" data-id="' + item.id + '">' +
       '<div class="jewelery-card-image">' +
         '<img src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(pf(item, 'name')) + '" loading="lazy" decoding="async">' +
         '<button class="wish-btn" data-wish="' + item.id + '" aria-label="Save to wishlist">' + heartSvg + '</button>' +
-        '<span class="quick-view-hint">' + t('Quick view') + '</span>' +
       '</div>' +
       '<div class="jewelery-card-body">' +
-        '<span class="category-tag">' + escapeHtml(catLabel(item.category)) + '</span>' +
         '<h3><button class="card-link" data-open="' + item.id + '">' + escapeHtml(pf(item, 'name')) + '</button></h3>' +
         '<p>' + escapeHtml(pf(item, 'metal') || pf(item, 'desc')) + '</p>' +
-        '<p class="price">' + t('Price on request') + '</p>' +
+        '<a class="card-ask" href="' + priceLink(item) + '" target="_blank" rel="noopener">' + t('Ask price') + '</a>' +
       '</div>' +
     '</article>';
   }
@@ -347,14 +240,21 @@
     else visible.sort(function (a, b) { return (b.featured ? 1 : 0) - (a.featured ? 1 : 0); });
 
     grid.innerHTML = visible.map(cardHtml).join('');
-    observeReveal(grid);
     updateWishUi();
 
     $$('.filter-btn', filterTabs).forEach(function (b) {
-      b.classList.toggle('active', b.getAttribute('data-filter') === state.filter);
+      var on = b.getAttribute('data-filter') === state.filter;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on);
+      // keep the chosen chip visible in the sideways-scrolling row
+      if (on) filterTabs.scrollLeft = b.offsetLeft - (filterTabs.clientWidth - b.offsetWidth) / 2;
     });
     var label = state.filter === 'all' ? t('All pieces') : catLabel(state.filter);
-    heading.textContent = label + (q ? ' · “' + state.query.trim() + '”' : '') + ' · ' + visible.length;
+    var parts = [];
+    if (state.filter !== 'all') parts.push(label);
+    if (q) parts.push('“' + state.query.trim() + '”');
+    parts.push(visible.length + ' ' + t(visible.length === 1 ? 'piece' : 'pieces'));
+    heading.textContent = parts.join(' · ');
 
     var empty = $('#emptyState');
     empty.hidden = visible.length > 0;
@@ -381,48 +281,28 @@
     setTimeout(function () { searchInput.focus({ preventScroll: true }); }, reduceMotion ? 0 : 500);
   });
 
-  // Category showcase
+  // Category rail
   var showcase = $('#categoryShowcase');
   function renderShowcase() {
-    showcase.innerHTML = catKeys.map(function (k, i) {
+    showcase.innerHTML = catKeys.map(function (k) {
       var first = data.filter(function (d) { return d.category === k; })[0];
       var inner = first
         ? '<img src="' + escapeHtml(first.image) + '" alt="" loading="lazy">'
-        : '<span class="cat-card-empty"><em>' + escapeHtml(catLabel(k)) + '</em><small>' + t('See in store') + '</small></span>';
-      return '<a href="#explore" class="cat-card' + (first ? '' : ' is-empty') + '" data-category="' + k + '" data-reveal data-reveal-delay="' + Math.min(i, 6) + '">' +
-        '<div class="cat-card-img">' + inner + '</div>' +
-        '<div class="cat-card-label"><strong>' + escapeHtml(catLabel(k)) + '</strong></div></a>';
+        : '<span class="cat-empty">' + t('See in store') + '</span>';
+      return '<a href="#explore" class="cat-card' + (first ? '' : ' is-empty') + '" data-category="' + k + '">' +
+        '<span class="cat-card-img">' + inner + '</span>' +
+        '<strong>' + escapeHtml(catLabel(k)) + '</strong></a>';
     }).join('');
   }
-  if (showcase) {
-    renderShowcase();
-    showcase.addEventListener('click', function (e) {
-      var card = e.target.closest('.cat-card');
-      if (!card) return;
-      e.preventDefault();
-      var cat = card.getAttribute('data-category');
-      if (countIn(cat)) showCategory(cat);
-      else window.open(waLink('Hi, could you show me your ' + (CATS[cat] || cat).toLowerCase() + ' collection?'), '_blank', 'noopener');
-    });
-  }
-
-  // Featured carousel
-  var featured = data.filter(function (d) { return d.featured; });
-  var carousel = $('#featuredCarousel');
-  function renderFeatured() {
-    carousel.innerHTML = featured.map(function (item) {
-      return '<button class="item-card" data-open="' + item.id + '">' +
-        '<div class="item-card-img"><img src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(pf(item, 'name')) + '" loading="lazy"></div>' +
-        '<div class="item-card-label">' + escapeHtml(pf(item, 'name')) + '</div>' +
-        '<div class="item-card-price">' + escapeHtml(catLabel(item.category)) + ' · ' + t('On request') + '</div>' +
-      '</button>';
-    }).join('');
-  }
-  if (carousel) {
-    renderFeatured();
-    $('.scroll-left').addEventListener('click', function () { carousel.scrollBy({ left: -carousel.clientWidth * 0.8, behavior: 'smooth' }); });
-    $('.scroll-right').addEventListener('click', function () { carousel.scrollBy({ left: carousel.clientWidth * 0.8, behavior: 'smooth' }); });
-  }
+  renderShowcase();
+  showcase.addEventListener('click', function (e) {
+    var card = e.target.closest('.cat-card');
+    if (!card) return;
+    e.preventDefault();
+    var cat = card.getAttribute('data-category');
+    if (countIn(cat)) showCategory(cat);
+    else window.open(waLink('Hi, could you show me your ' + (CATS[cat] || cat).toLowerCase() + ' collection?'), '_blank', 'noopener');
+  });
 
   // ===== Modals & drawer (shared open/close with focus handling) =====
   var lastFocus = null;
@@ -439,7 +319,11 @@
     el.classList.remove('open');
     el.setAttribute('aria-hidden', 'true');
     if (!$('.modal-overlay.open, .drawer-overlay.open')) document.body.classList.remove('no-scroll');
-    if (el.id === 'quickView') setHash('');
+    if (el.id === 'quickView') {
+      // Opening pushed a history entry so the phone's Back button closes the piece.
+      if (history.state && history.state.qv) history.back();
+      else if (/^#piece-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+    }
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   $$('.modal-overlay, .drawer-overlay').forEach(function (layer) {
@@ -466,10 +350,9 @@
   var qv = $('#quickView');
   var qvItem = null;
   var qvList = data;
+  var zoom = $('#qvZoom');
 
-  function setHash(h) {
-    if (history.replaceState) history.replaceState(null, '', h ? '#' + h : location.pathname + location.search);
-  }
+  window.addEventListener('popstate', function () { closeLayer(qv); });
 
   function openQuickView(id, list) {
     var item = byId(id);
@@ -482,12 +365,24 @@
     $('#qvTitle').textContent = pf(item, 'name');
     $('#qvMetal').textContent = pf(item, 'metal');
     $('#qvDesc').textContent = pf(item, 'desc');
-    $('#qvEnquire').href = waLink('Hi, I\'m interested in the ' + item.name + ' (#' + item.id + ') from your website. Could you share today\'s price and weight options?');
+    $('#qvEnquire').href = priceLink(item);
     $('#qvWish').textContent = isWished(item.id) ? '♥ ' + t('Saved') : '♡ ' + t('Save');
     var multi = qvList.length > 1;
     $('#qvPrev').hidden = $('#qvNext').hidden = !multi;
-    setHash('piece-' + item.id);
-    if (!qv.classList.contains('open')) openLayer(qv);
+    var pos = qvList.indexOf(item);
+    $('#qvPos').textContent = multi && pos !== -1 ? (pos + 1) + ' / ' + qvList.length : '';
+    var related = data.filter(function (d) { return d.id !== item.id; }).sort(function (a, b) {
+      return (b.category === item.category) - (a.category === item.category);
+    }).slice(0, 4);
+    $('#qvRelated').innerHTML = related.map(function (d) {
+      return '<button type="button" data-open="' + d.id + '"><img src="' + escapeHtml(d.image) + '" alt="" loading="lazy"><span>' + escapeHtml(pf(d, 'name')) + '</span></button>';
+    }).join('');
+    zoom.classList.remove('zooming');
+    qv.querySelector('.modal').scrollTop = 0;
+    qv.querySelector('.qv-info').scrollTop = 0;
+    var url = '#piece-' + item.id;
+    if (!qv.classList.contains('open')) { history.pushState({ qv: 1 }, '', url); openLayer(qv); }
+    else history.replaceState(history.state, '', url);
   }
   function stepQv(dir) {
     if (!qvItem) return;
@@ -502,9 +397,9 @@
     var r = e.target.closest('[data-remove]');
     if (r) { toggleWish(Number(r.getAttribute('data-remove'))); return; }
     var o = e.target.closest('[data-open]');
-    if (o) { openQuickView(Number(o.getAttribute('data-open')), o.closest('#featuredCarousel') ? featured : visible); return; }
+    if (o) { openQuickView(Number(o.getAttribute('data-open')), o.closest('#qvRelated') ? data : visible); return; }
     var card = e.target.closest('.jewelery-card');
-    if (card) openQuickView(Number(card.getAttribute('data-id')), visible);
+    if (card && !e.target.closest('a')) openQuickView(Number(card.getAttribute('data-id')), visible);
     if (e.target.closest('[data-open-wishlist]')) openLayer($('#wishlistDrawer'));
   });
 
@@ -520,8 +415,14 @@
     else window.prompt('Copy this link', url);
   });
 
-  // Hover / tap zoom
-  var zoom = $('#qvZoom');
+  // Hover / tap zoom, swipe between pieces
+  var swipeX = null;
+  zoom.addEventListener('touchstart', function (e) { swipeX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  zoom.addEventListener('touchend', function (e) {
+    if (swipeX === null || zoom.classList.contains('zooming')) return;
+    var dx = e.changedTouches[0].clientX - swipeX;
+    if (Math.abs(dx) > 50 && qvList.length > 1) stepQv(dx < 0 ? 1 : -1);
+  });
   zoom.addEventListener('mousemove', function (e) {
     var r = zoom.getBoundingClientRect();
     zoom.style.setProperty('--zx', ((e.clientX - r.left) / r.width * 100) + '%');
@@ -559,7 +460,6 @@
       ['18K', t('750 diamond'), rates.gold18],
       [t('Silver'), t('999 fine'), rates.silver]
     ].filter(function (c) { return c[2]; });
-    var mini = $('#rateMini');
     if (have) {
       var live = rateSource === 'live';
       var note = live
@@ -574,12 +474,6 @@
       if (heroRate && rates.gold22) {
         heroRate.innerHTML = '<span class="fc-k">' + (live ? '<span class="live-dot" aria-hidden="true"></span>' + t('Live') : t('Today')) +
           ' · 22K</span><span class="fc-v">' + inr(rates.gold22) + '<small>/g</small></span>';
-        heroRate.classList.add('has-rate');
-      }
-      if (mini && rates.gold22) {
-        mini.classList.add('has-rate');
-        mini.innerHTML = (live ? '<span class="live-dot" aria-hidden="true"></span>' + t('Live') : t('Today')) +
-          ' · 22K <strong>' + inr(rates.gold22) + '/g</strong>' + (rates.gold24 ? ' · 24K <strong>' + inr(rates.gold24) + '/g</strong>' : '');
       }
     } else {
       rateBoard.innerHTML = '<div class="rate-ask"><span class="rate-ask-icon">✦</span><div><strong>' + t('Gold rates change every day.') + '</strong>' +
@@ -783,8 +677,8 @@
   // dynamic parts are re-rendered through t().
   var originals = [];
   var SKIP = { SCRIPT: 1, STYLE: 1, SVG: 1, NOSCRIPT: 1, TEXTAREA: 1 };
-  var DYNAMIC = '#jeweleryGrid, #filterTabs, #categoryShowcase, #featuredCarousel, #rateBoard, #calcResult, #wishList, ' +
-    '#visitHours, #rateMini, #heroRate, #categoryViewHeading, #qvCat, #qvTitle, #qvMetal, #qvDesc, #qvWish, #toast, #year';
+  var DYNAMIC = '#jeweleryGrid, #filterTabs, #categoryShowcase, #rateBoard, #calcResult, #wishList, ' +
+    '#visitHours, #heroRate, #categoryViewHeading, #qvCat, #qvTitle, #qvMetal, #qvDesc, #qvWish, #qvRelated, #toast, #year';
   function norm(x) { return x.replace(/\s+/g, ' ').trim(); }
   function translateTree(el) {
     if (el.nodeType === 3) {
@@ -836,9 +730,8 @@
       b.setAttribute('lang', lang === 'te' ? 'en' : 'te');
     });
     if (initial) return;
-    renderChips(); renderShowcase(); renderFeatured(); renderCatalog(); renderRates(); renderHours(); updateWishUi();
+    renderChips(); renderShowcase(); renderCatalog(); renderRates(); renderHours(); updateWishUi();
     if (qvItem && qv.classList.contains('open')) openQuickView(qvItem.id);
-    observeReveal(document);
     toast(lang === 'te' ? 'తెలుగులో చూపిస్తున్నాం' : 'Showing English');
   }
   $$('.lang-btn').forEach(function (b) {
@@ -847,14 +740,17 @@
 
   // ===== Start =====
   setLang(lang, true);
-  if (lang === 'te') { renderChips(); renderShowcase(); renderFeatured(); renderRates(); renderHours(); }
+  if (lang === 'te') { renderChips(); renderShowcase(); renderRates(); renderHours(); }
   renderCatalog();
-  observeReveal(document);
   updateWishUi();
 
   // Deep link: #piece-7 opens that piece
   var m = location.hash.match(/^#piece-(\d+)$/);
-  if (m) setTimeout(function () { openQuickView(Number(m[1]), data); }, 400);
+  if (m) {
+    // Start from a clean URL so that closing the piece returns to the page itself
+    history.replaceState(null, '', location.pathname + location.search);
+    openQuickView(Number(m[1]), data);
+  }
 
   // Offline support / installable app
   if ('serviceWorker' in navigator && location.protocol === 'https:') {

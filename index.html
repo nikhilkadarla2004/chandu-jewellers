@@ -23,10 +23,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="images/hero2/bride-1-sm.webp" media="(max-width: 960px)">
-  <link rel="preload" as="image" href="images/hero2/bride-1.webp" media="(min-width: 961px)">
+  <link rel="preload" as="image" href="images/hero2/bride-1-sm.webp" media="(max-width: 899px)">
+  <link rel="preload" as="image" href="images/hero2/bride-1.webp" media="(min-width: 900px)">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/features.css">
 
   <script type="application/ld+json">
   {
@@ -55,43 +54,21 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Page loader -->
-  <div class="page-loader" id="pageLoader" aria-hidden="true">
-    <div class="loader-content">
-      <span class="loader-brand">Chandu Jewellers</span>
-      <div class="loader-bar"><div class="loader-progress"></div></div>
-    </div>
-  </div>
-
-  <!-- Promo strip -->
-  <div class="promo-strip">
-    <div class="container promo-inner">
-      <span class="promo-text">✨ Wedding season is here — book a private bridal consultation at our Karimnagar store</span>
-      <a href="#appointment" class="promo-cta">Book a Visit</a>
-    </div>
-  </div>
-
-  <!-- Top bar -->
-  <header class="top-bar">
-    <div class="container top-bar-inner">
-      <p class="location">📍 <span data-store="city">Karimnagar</span> · Visit our store</p>
-      <p class="tagline rate-mini" id="rateMini">Trusted since 1996 · Hallmarked gold &amp; certified diamonds</p>
-      <p class="contact"><a href="tel:+917981233951" data-tel>📞 79812 33951</a></p>
-    </div>
-  </header>
-
-  <!-- Main nav -->
-  <nav class="main-nav" aria-label="Main">
+  <header class="site-header" id="siteHeader">
     <div class="container nav-inner">
-      <a href="#home" class="logo" aria-label="Chandu Jewellers — home"><img src="images/icon-192.png" alt="Chandu Jewellers" class="logo-img" width="56" height="56"></a>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#explore">Collection</a></li>
-        <li><a href="#rates">Gold Rate</a></li>
-        <li><a href="#appointment">Book a Visit</a></li>
-        <li><a href="#guide">Gold Guide</a></li>
-        <li><a href="#visit">Store</a></li>
-      </ul>
+      <a href="#home" class="brand" aria-label="Chandu Jewellers — home">
+        <img src="images/icon-192.png" alt="" width="44" height="44">
+        <span class="brand-text"><strong>Chandu Jewellers</strong><small>Karimnagar · Since 1996</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#explore">Collection</a></li>
+          <li><a href="#rates">Gold Rate</a></li>
+          <li><a href="#appointment">Book a Visit</a></li>
+          <li><a href="#guide">Gold Guide</a></li>
+          <li><a href="#visit">Store</a></li>
+        </ul>
+      </nav>
       <div class="nav-actions">
         <button class="icon-btn" id="openSearch" aria-label="Search jewellery">
           <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -106,195 +83,73 @@
         </button>
       </div>
     </div>
-  </nav>
+  </header>
 
   <main id="main">
-  <!-- Hero: editorial split with arched photo frame -->
-  <section id="home" class="hero-lux" aria-roledescription="carousel" aria-label="Highlights">
-    <div class="hero-lux-bg" aria-hidden="true">
-      <span class="halo halo-1"></span><span class="halo halo-2"></span><span class="halo halo-3"></span>
-      <span class="glints"></span>
-    </div>
-    <div class="container hero-lux-inner">
-      <div class="hero-lux-copy">
-        <div class="hl-slide active" aria-hidden="false">
-          <span class="hero-brand-mark">Chandu Jewellers</span>
-          <p class="hero-eyebrow">Karimnagar · Since 1996</p>
-          <h1 class="hero-title">Elegance <em>Reimagined</em></h1>
-          <p class="hero-tagline">Heirloom jewellery crafted for the timeless moments of your life.</p>
-          <div class="hero-actions">
-            <a href="#explore" class="btn-cinema btn-cinema-primary">Explore Collection</a>
-            <a href="#appointment" class="btn-cinema btn-cinema-ghost">Book a Visit</a>
-          </div>
-        </div>
-        <div class="hl-slide" aria-hidden="true">
-          <span class="hero-brand-mark">The Bridal Story</span>
-          <p class="hero-eyebrow">Adorned in Heritage</p>
-          <h2 class="hero-title">Every Bride. <em>Her Story.</em></h2>
-          <p class="hero-tagline">From the maang tikka to the mangalsutra — each piece tells a story written in gold.</p>
-          <div class="hero-actions">
-            <a href="#appointment" class="btn-cinema btn-cinema-primary">Book Bridal Consultation</a>
-            <a href="#explore" class="btn-cinema btn-cinema-ghost">View Collection</a>
-          </div>
-        </div>
-        <div class="hl-slide" aria-hidden="true">
-          <span class="hero-brand-mark">Today's Gold Rate</span>
-          <p class="hero-eyebrow">Transparent Pricing</p>
-          <h2 class="hero-title">Know the <em>Price</em></h2>
-          <p class="hero-tagline">Check today's rate and estimate any piece — gold value, making charges and GST, all laid out.</p>
-          <div class="hero-actions">
-            <a href="#rates" class="btn-cinema btn-cinema-primary">Price Estimator</a>
-            <a href="#guide" class="btn-cinema btn-cinema-ghost">How Pricing Works</a>
-          </div>
-        </div>
-        <div class="hl-slide" aria-hidden="true">
-          <span class="hero-brand-mark">Heritage Gold</span>
-          <p class="hero-eyebrow">Hallmarked with HUID</p>
-          <h2 class="hero-title">Pure. <em>Timeless.</em></h2>
-          <p class="hero-tagline">BIS-hallmarked 22kt gold with a HUID on every piece — handcrafted in the Karimnagar tradition.</p>
-          <div class="hero-actions">
-            <a href="#categories" class="btn-cinema btn-cinema-primary">Shop by Category</a>
-            <a href="#guide" class="btn-cinema btn-cinema-ghost">What is HUID?</a>
-          </div>
-        </div>
-        <div class="hl-slide" aria-hidden="true">
-          <span class="hero-brand-mark">Heirloom</span>
-          <p class="hero-eyebrow">Passed Down. Worn Forward.</p>
-          <h2 class="hero-title">A Legacy <em>in Gold</em></h2>
-          <p class="hero-tagline">Decades of trust. Endless moments to celebrate. Begin yours at Chandu Jewellers.</p>
-          <div class="hero-actions">
-            <a href="#rates" class="btn-cinema btn-cinema-primary">Exchange Old Gold</a>
-            <a href="#visit" class="btn-cinema btn-cinema-ghost">Visit Karimnagar</a>
-          </div>
-        </div>
-        <div class="hl-slide" aria-hidden="true">
-          <span class="hero-brand-mark">Forever</span>
-          <p class="hero-eyebrow">The Wedding Day</p>
-          <h2 class="hero-title">Yours, <em>Always</em></h2>
-          <p class="hero-tagline">For the day you walk in tradition, and every quiet morning after — Chandu Jewellers stays with you.</p>
-          <div class="hero-actions">
-            <a href="#appointment" class="btn-cinema btn-cinema-primary">Begin Your Story</a>
-            <a href="#visit" class="btn-cinema btn-cinema-ghost">Visit Us</a>
-          </div>
-        </div>
-        <div class="hero-lux-foot">
-          <div class="hero-lux-nav">
-            <button class="hero-arrow hero-arrow-prev" aria-label="Previous slide">‹</button>
-            <span class="hero-count"><b id="heroNow">01</b> / <span id="heroTotal">06</span></span>
-            <div class="hero-progress"><span></span></div>
-            <button class="hero-arrow hero-arrow-next" aria-label="Next slide">›</button>
-          </div>
-          <div class="hero-dots" role="tablist" aria-label="Choose slide"></div>
-        </div>
-      </div>
-
-      <div class="hero-lux-visual">
-        <div class="arch-outline" aria-hidden="true"></div>
-        <div class="arch">
+  <section id="home" class="hero">
+    <div class="hero-visual">
+      <div class="arch">
           <div class="arch-img active" data-bg="images/hero2/bride-1" role="img" aria-label="Bride in a red silk saree wearing a layered gold necklace"></div>
-          <div class="arch-img" data-bg="images/hero2/bride-2" role="img" aria-label="Bride in red lehenga with gold choker, maang tikka and nath"></div>
-          <div class="arch-img" data-bg="images/hero/hero-2" role="img" aria-label="Gold chain with an emerald-cut pendant"></div>
-          <div class="arch-img" data-bg="images/hero2/bride-3" role="img" aria-label="Bride in profile wearing a gold nath and jhumkas"></div>
-          <div class="arch-img" data-bg="images/hero2/bride-4" role="img" aria-label="Bride in a red bridal lehenga with kundan jewellery and mehendi"></div>
           <div class="arch-img" data-bg="images/hero2/bride-5" role="img" aria-label="Smiling bride in a red saree with gold necklaces and bangles"></div>
-          <div class="arch-sheen" aria-hidden="true"></div>
-        </div>
-        <svg class="seal" viewBox="0 0 200 200" aria-hidden="true">
-          <defs><path id="sealPath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
-          <circle cx="100" cy="100" r="96" class="seal-ring"/>
-          <text><textPath href="#sealPath">CHANDU JEWELLERS · SINCE 1996 · KARIMNAGAR ·</textPath></text>
-          <image href="images/icon-192.png" x="62" y="62" width="76" height="76" clip-path="circle(38px at 38px 38px)"/>
-        </svg>
-        <div class="float-card fc-rate" id="heroRate">
-          <span class="fc-k">BIS · HUID</span>
-          <span class="fc-v">Hallmarked gold</span>
-        </div>
-        <div class="float-card fc-thumb">
-          <img src="images/featured/item-1.webp" alt="" width="64" height="64">
-          <span><b>1:1</b> Bridal consultation</span>
-        </div>
+          <div class="arch-img" data-bg="images/hero2/bride-2" role="img" aria-label="Bride in red lehenga with gold choker, maang tikka and nath"></div>
+          <div class="arch-img" data-bg="images/hero2/bride-4" role="img" aria-label="Bride in a red bridal lehenga with kundan jewellery and mehendi"></div>
       </div>
+      <div class="hero-dots" aria-label="Choose photo"></div>
     </div>
-    <a href="#categories" class="hero-scroll-cue"><span>Scroll to discover</span><div class="scroll-line"></div></a>
-  </section>
-
-  <!-- Marquee -->
-  <div class="marquee-strip" aria-hidden="true">
-    <div class="marquee-track">
-      <span>✦ BIS-Hallmarked Gold with HUID</span>
-      <span>✦ Certified Diamonds</span>
-      <span>✦ Old Gold Exchange</span>
-      <span>✦ Custom Bridal Sets</span>
-      <span>✦ Karimnagar's Trusted Jeweller Since 1996</span>
-      <span>✦ Free Cleaning &amp; Polishing</span>
-      <span>✦ BIS-Hallmarked Gold with HUID</span>
-      <span>✦ Certified Diamonds</span>
-      <span>✦ Old Gold Exchange</span>
-      <span>✦ Custom Bridal Sets</span>
-      <span>✦ Karimnagar's Trusted Jeweller Since 1996</span>
-      <span>✦ Free Cleaning &amp; Polishing</span>
-    </div>
-  </div>
-
-  <!-- Trust stats -->
-  <section class="stats" aria-label="At a glance">
-    <div class="container stats-grid">
-      <div class="stat" data-reveal><span class="stat-num" data-count-from="1996">30</span><span class="stat-plus">+</span><span class="stat-label">Years of trust</span></div>
-      <div class="stat" data-reveal data-reveal-delay="1"><span class="stat-num">100</span><span class="stat-plus">%</span><span class="stat-label">BIS-hallmarked gold</span></div>
-      <div class="stat" data-reveal data-reveal-delay="2"><span class="stat-num">HUID</span><span class="stat-label">6-character ID on every piece</span></div>
-      <div class="stat" data-reveal data-reveal-delay="3"><span class="stat-num">1:1</span><span class="stat-label">Personal bridal consultation</span></div>
+    <div class="hero-copy">
+      <p class="eyebrow">Karimnagar · Since 1996</p>
+      <h1 class="hero-title">Elegance <em>Reimagined</em></h1>
+      <p class="hero-tagline">Heirloom jewellery crafted for the timeless moments of your life.</p>
+      <div class="hero-actions">
+        <a href="#explore" class="btn btn-primary">Explore Collection</a>
+        <a href="#appointment" class="btn btn-outline">Book a Visit</a>
+      </div>
+      <a href="#rates" class="hero-rate" id="heroRate"><span class="fc-k">BIS · HUID</span><span class="fc-v">Hallmarked gold</span></a>
     </div>
   </section>
 
-  <!-- Shop by Category -->
-  <section id="categories" class="categories">
+  <section class="trust" aria-label="At a glance">
+    <ul class="container trust-list">
+      <li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span><strong>BIS-hallmarked gold</strong><small>6-character ID on every piece</small></span></li>
+      <li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 9l3 11 3-11-3-5z"/></svg><span><strong>Certified diamonds</strong><small>Quality-assured stones you can verify</small></span></li>
+      <li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2"/><path d="M20 3v5h-5M4 21v-5h5"/></svg><span><strong>Old gold exchange</strong><small>Old gold tested and valued in front of you</small></span></li>
+      <li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM10 20v-5h4v5"/></svg><span><strong>Family store since 1996</strong><small>Personal service from a family business</small></span></li>
+    </ul>
+  </section>
+
+  <section id="categories" class="section categories">
     <div class="container">
-      <div class="we-provide-header" data-reveal>
+      <div class="section-head">
         <p class="section-label">Shop by Category</p>
-        <h2 class="section-title we-provide-title">We Provide</h2>
-        <p class="we-provide-desc">Pick a category to see every piece in it</p>
+        <h2 class="section-title">Find your piece</h2>
       </div>
-      <div class="category-showcase" id="categoryShowcase"><!-- built from data.js --></div>
+      <div class="category-rail" id="categoryShowcase"><!-- built from data.js --></div>
     </div>
   </section>
 
-  <!-- Featured -->
-  <section id="featured" class="featured">
+  <section id="explore" class="section explore">
     <div class="container">
-      <div class="featured-header" data-reveal>
-        <p class="section-label">Featured</p>
-        <h2 class="section-title">Trending Now</h2>
-        <p class="featured-desc">Our most-asked-about pieces. Tap any one for details.</p>
-      </div>
-      <div class="featured-wrapper">
-        <button class="scroll-btn scroll-left" aria-label="Scroll left">‹</button>
-        <div class="featured-carousel" id="featuredCarousel"><!-- built from data.js --></div>
-        <button class="scroll-btn scroll-right" aria-label="Scroll right">›</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Explore / catalogue -->
-  <section id="explore" class="explore">
-    <div class="container">
-      <p class="section-label" data-reveal>Explore Jewellery</p>
-      <h2 class="section-title" data-reveal>Our Collection</h2>
-      <p class="section-desc" data-reveal>A glimpse of what's in store. Tap ♡ to save pieces, then send your shortlist to us on WhatsApp — we'll have them ready when you visit.</p>
-
-      <div class="catalog-tools">
-        <label class="search-field">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input type="search" id="catalogSearch" placeholder="Search: bridal, diamond, earrings…" autocomplete="off" aria-label="Search the collection">
-        </label>
-        <select id="catalogSort" aria-label="Sort">
-          <option value="featured">Featured first</option>
-          <option value="name">Name A–Z</option>
-          <option value="category">Category</option>
-        </select>
+      <div class="section-head">
+        <p class="section-label">Explore Jewellery</p>
+        <h2 class="section-title">Our Collection</h2>
+        <p class="section-desc">A glimpse of what's in store. Tap ♡ to save pieces, then send your shortlist to us on WhatsApp — we'll have them ready when you visit.</p>
       </div>
 
-      <div class="filter-tabs" id="filterTabs" role="toolbar" aria-label="Filter by category"><!-- built from data.js --></div>
-      <div id="categoryViewHeading" class="category-view-heading" aria-live="polite">All pieces</div>
+      <div class="catalog-bar">
+        <div class="catalog-tools">
+          <label class="search-field">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="catalogSearch" placeholder="Search: bridal, diamond, earrings…" autocomplete="off" aria-label="Search the collection">
+          </label>
+          <select id="catalogSort" aria-label="Sort">
+            <option value="featured">Featured first</option>
+            <option value="name">Name A–Z</option>
+            <option value="category">Category</option>
+          </select>
+        </div>
+        <div class="filter-tabs" id="filterTabs" role="toolbar" aria-label="Filter by category"><!-- built from data.js --></div>
+      </div>
+      <p id="categoryViewHeading" class="result-count" aria-live="polite"></p>
       <div class="jewelery-grid" id="jeweleryGrid"></div>
       <div class="empty-state" id="emptyState" hidden>
         <p>Nothing matches that yet — our store has far more than we can show online.</p>
@@ -303,18 +158,15 @@
     </div>
   </section>
 
-  <!-- Gold rate + calculators -->
-  <section id="rates" class="rates">
-    <div class="container">
-      <div class="rates-head" data-reveal>
+  <section id="rates" class="section rates">
+    <div class="container rates-inner">
+      <div class="rates-head">
         <p class="section-label">Transparent Pricing</p>
         <h2 class="section-title">Today's Rate &amp; Price Estimator</h2>
         <p class="section-desc">See exactly how a price is built — metal value, making charges and GST. No surprises at the counter.</p>
+        <div class="rate-board" id="rateBoard"><!-- filled by JS --></div>
       </div>
-
-      <div class="rate-board" id="rateBoard" data-reveal><!-- filled by JS --></div>
-
-      <div class="calc" data-reveal>
+      <div class="calc">
         <div class="calc-tabs" role="tablist">
           <button class="calc-tab active" role="tab" aria-selected="true" data-calc="buy">Price estimator</button>
           <button class="calc-tab" role="tab" aria-selected="false" data-calc="exchange">Old gold value</button>
@@ -349,10 +201,9 @@
     </div>
   </section>
 
-  <!-- Appointment -->
-  <section id="appointment" class="appointment">
+  <section id="appointment" class="section appointment">
     <div class="container appointment-inner">
-      <div class="appointment-copy" data-reveal>
+      <div class="appointment-copy">
         <p class="section-label">Personal Service</p>
         <h2 class="section-title">Book a Store Visit</h2>
         <p>Tell us when you're coming and what you're looking for. We'll set aside time — and pieces — just for you.</p>
@@ -362,8 +213,9 @@
           <li><span>✦</span> Old gold tested and valued in front of you</li>
           <li><span>✦</span> Can't come in? Ask for a WhatsApp video call</li>
         </ul>
+        <img class="appointment-photo" src="images/hero2/bride-3.webp" alt="" width="1000" height="1500" loading="lazy">
       </div>
-      <form class="appointment-form" id="appointmentForm" data-reveal novalidate>
+      <form class="appointment-form" id="appointmentForm" novalidate>
         <div class="form-row">
           <label>Your name<input name="name" required autocomplete="name"></label>
           <label>Phone<input name="phone" type="tel" required autocomplete="tel" inputmode="tel" pattern="[0-9+ ]{10,15}"></label>
@@ -397,54 +249,24 @@
     </div>
   </section>
 
-  <!-- Why us -->
-  <section class="why-us">
-    <div class="container">
-      <p class="section-label" data-reveal>Why <strong class="brand-name-highlight">Chandu Jewellers</strong></p>
-      <h2 class="section-title" data-reveal>Trusted in Karimnagar</h2>
-      <div class="why-grid">
-        <div class="why-card" data-reveal data-reveal-delay="0">
-          <span class="why-icon">✓</span>
-          <h3>Pure gold</h3>
-          <p>BIS-hallmarked with HUID, and pricing that's broken down for you</p>
-        </div>
-        <div class="why-card" data-reveal data-reveal-delay="1">
-          <span class="why-icon">💎</span>
-          <h3>Certified diamonds</h3>
-          <p>Quality-assured stones you can verify</p>
-        </div>
-        <div class="why-card" data-reveal data-reveal-delay="2">
-          <span class="why-icon">🏪</span>
-          <h3>Store in Karimnagar</h3>
-          <p>Personal service from a family business</p>
-        </div>
-        <div class="why-card" data-reveal data-reveal-delay="3">
-          <span class="why-icon">🔄</span>
-          <h3>Exchange &amp; buyback</h3>
-          <p>Fair, tested value for your old gold</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Gold guide -->
-  <section id="guide" class="guide">
-    <div class="container">
-      <div class="guide-head" data-reveal>
+  <section id="guide" class="section guide">
+    <div class="container narrow">
+      <div class="section-head">
         <p class="section-label">Buy With Confidence</p>
         <h2 class="section-title">The Gold Guide</h2>
         <p class="section-desc">What every buyer in India should know before they buy gold.</p>
       </div>
-      <div class="guide-grid">
-        <article class="guide-card" data-reveal>
-          <span class="guide-num">01</span>
-          <h3>Look for the hallmark</h3>
+      <div class="guide-list">
+        <details class="guide-item" open>
+          <summary><span class="guide-num">01</span><h3>Look for the hallmark</h3></summary>
+          <div class="guide-body">
           <p>Since 2021, gold jewellery sold in India must carry a BIS hallmark with three marks: the <strong>BIS logo</strong>, the <strong>purity</strong> (e.g. 22K916) and a <strong>6-character HUID</strong> that's unique to that piece.</p>
           <p class="guide-tip">Tip: type the HUID into the government's <strong>BIS CARE</strong> app to verify it yourself.</p>
-        </article>
-        <article class="guide-card" data-reveal data-reveal-delay="1">
-          <span class="guide-num">02</span>
-          <h3>Know your karats</h3>
+          </div>
+        </details>
+        <details class="guide-item">
+          <summary><span class="guide-num">02</span><h3>Know your karats</h3></summary>
+          <div class="guide-body">
           <table class="karat-table">
             <thead><tr><th>Karat</th><th>Mark</th><th>Gold</th><th>Best for</th></tr></thead>
             <tbody>
@@ -454,80 +276,61 @@
               <tr><td>14K</td><td>585</td><td>58.5%</td><td>Light daily wear</td></tr>
             </tbody>
           </table>
-        </article>
-        <article class="guide-card" data-reveal data-reveal-delay="2">
-          <span class="guide-num">03</span>
-          <h3>How the price is made</h3>
+          </div>
+        </details>
+        <details class="guide-item">
+          <summary><span class="guide-num">03</span><h3>How the price is made</h3></summary>
+          <div class="guide-body">
           <div class="formula">
             <span>Gold rate × weight</span><b>+</b><span>Making charges</span><b>+</b><span>Stones (if any)</span><b>+</b><span>3% GST</span>
           </div>
           <p>Making charges cover the craftsmanship — intricate handwork costs more than plain machine-made pieces. Ask for the bill to show each part separately.</p>
           <a href="#rates" class="text-link">Try the price estimator →</a>
-        </article>
-        <article class="guide-card" data-reveal data-reveal-delay="3">
-          <span class="guide-num">04</span>
-          <h3>Caring for your jewellery</h3>
+          </div>
+        </details>
+        <details class="guide-item">
+          <summary><span class="guide-num">04</span><h3>Caring for your jewellery</h3></summary>
+          <div class="guide-body">
           <ul class="care-list">
             <li>Put jewellery on last — after perfume, lotion and hairspray.</li>
             <li>Store pieces separately in soft cloth so they don't scratch.</li>
             <li>Take it off for swimming, the gym and housework.</li>
             <li>Bring it in for a professional clean and check — it's on us.</li>
           </ul>
-        </article>
+          </div>
+        </details>
       </div>
     </div>
   </section>
 
-  <!-- About -->
-  <section id="about" class="about">
-    <div class="container about-inner">
-      <div class="about-text" data-reveal>
-        <p class="section-label">About Us</p>
-        <h2 class="section-title"><strong class="brand-name-highlight">Chandu Jewellers</strong>, Karimnagar</h2>
-        <p>Since 1996, families in Karimnagar have trusted us with their most important moments — weddings, festivals, first gifts and heirlooms passed down. We bring you gold and diamond jewellery: rings, chains, necklaces, harams, bangles, mangalsutras and more.</p>
-        <p>What you see here is a small glimpse. Visit our store to see the full collection and get honest advice — or send us a WhatsApp and we'll show you pieces on a video call.</p>
-        <div class="about-actions">
-          <a href="#visit" class="btn btn-primary">Visit the Store</a>
-          <a href="#" class="btn btn-outline" data-wa="Hi, I'd like to see some pieces on a video call.">Video-call shopping</a>
-        </div>
-      </div>
-      <div class="about-visual" data-reveal>
-        <div class="about-frame">
-          <img src="images/logo.webp" alt="" class="about-logo" loading="lazy">
-          <div class="about-shimmer"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Visit -->
-  <section id="visit" class="visit">
+  <section id="visit" class="section visit">
     <div class="container visit-inner">
-      <div class="visit-info" data-reveal>
+      <div class="visit-info">
         <p class="section-label">Visit Us</p>
         <h2 class="section-title">Our Karimnagar Store</h2>
+        <p class="visit-story">Since 1996, families in Karimnagar have trusted us with their most important moments — weddings, festivals, first gifts and heirlooms passed down. We bring you gold and diamond jewellery: rings, chains, necklaces, harams, bangles, mangalsutras and more.</p>
         <address class="visit-address" id="visitAddress">Karimnagar, Telangana</address>
         <ul class="visit-hours" id="visitHours"></ul>
         <div class="visit-actions">
           <a class="btn btn-primary" id="directionsBtn" target="_blank" rel="noopener">Get Directions</a>
           <a class="btn btn-outline" href="tel:+917981233951" data-tel>Call Us</a>
+          <a class="btn btn-outline" href="#" data-wa="Hi, I'd like to see some pieces on a video call.">Video-call shopping</a>
           <a class="btn btn-outline" id="reviewsBtn" target="_blank" rel="noopener" hidden>★ Google Reviews</a>
         </div>
       </div>
-      <div class="visit-map" data-reveal>
+      <div class="visit-map">
         <iframe id="mapFrame" title="Map to Chandu Jewellers" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-src=""></iframe>
       </div>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section id="faq" class="faq">
-    <div class="container faq-inner">
-      <div data-reveal>
+  <section id="faq" class="section faq">
+    <div class="container narrow">
+      <div class="section-head">
         <p class="section-label">Questions</p>
         <h2 class="section-title">Frequently Asked</h2>
       </div>
-      <div class="faq-list" data-reveal>
+      <div class="faq-list">
         <details>
           <summary>Is your gold hallmarked?</summary>
           <p>Yes. Our gold jewellery is BIS-hallmarked and carries a 6-character HUID that you can verify on the BIS CARE app.</p>
@@ -558,7 +361,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="#home" class="logo"><img src="images/icon-192.png" alt="Chandu Jewellers" class="logo-img" width="56" height="56" loading="lazy"></a>
+          <a href="#home" class="footer-logo"><img src="images/icon-192.png" alt="Chandu Jewellers" width="56" height="56" loading="lazy"></a>
           <p>Karimnagar's trusted name in gold and diamond jewellery since 1996.</p>
           <p class="footer-place">📍 Karimnagar</p>
           <div class="footer-social">
@@ -599,7 +402,9 @@
       <button class="modal-close" data-close aria-label="Close">&times;</button>
       <div class="qv-media">
         <div class="qv-zoom" id="qvZoom"><img id="qvImg" alt=""></div>
-        <p class="qv-zoom-hint">Hover or tap to zoom</p>
+        <button class="qv-arrow qv-arrow-prev" id="qvPrev" aria-label="Previous piece">‹</button>
+        <button class="qv-arrow qv-arrow-next" id="qvNext" aria-label="Next piece">›</button>
+        <span class="qv-pos" id="qvPos"></span>
       </div>
       <div class="qv-info">
         <p class="qv-cat" id="qvCat"></p>
@@ -607,19 +412,19 @@
         <p class="qv-metal" id="qvMetal"></p>
         <p class="qv-desc" id="qvDesc"></p>
         <p class="qv-price">Price: <strong>on request</strong> <span>— varies with today's rate and exact weight</span></p>
-        <div class="qv-actions">
-          <a class="btn btn-primary btn-wa" id="qvEnquire" target="_blank" rel="noopener">Ask price on WhatsApp</a>
-          <button class="btn btn-outline" id="qvWish">♡ Save</button>
-          <button class="btn btn-outline" id="qvShare">Share</button>
-        </div>
         <ul class="qv-assure">
           <li>✓ BIS-hallmarked with HUID</li>
           <li>✓ Can be customised in store</li>
           <li>✓ Old gold exchange accepted</li>
         </ul>
-        <div class="qv-nav">
-          <button id="qvPrev" aria-label="Previous piece">‹ Previous</button>
-          <button id="qvNext" aria-label="Next piece">Next ›</button>
+        <div class="qv-actions">
+          <a class="btn btn-primary" id="qvEnquire" target="_blank" rel="noopener">Ask price on WhatsApp</a>
+          <button class="btn btn-outline" id="qvWish">♡ Save</button>
+          <button class="btn btn-outline" id="qvShare">Share</button>
+        </div>
+        <div class="qv-related">
+          <h4>You may also like</h4>
+          <div class="qv-related-list" id="qvRelated"></div>
         </div>
       </div>
     </div>

@@ -73,7 +73,7 @@ var CATEGORIES_TE = {
 /* ---------- Jewellery ----------
    Copy one block, change the values, save. That's it.
    name_te / metal_te / desc_te → Telugu text (optional; English is shown if missing)
-   featured: true  → also shows in "Trending Now"
+   featured: true  → shows first in the collection
    tags            → words people might search for (bridal, daily wear, gift…)
    Photos: square, ~900px, in images/catalog/. */
 var JEWELERY_DATA = [

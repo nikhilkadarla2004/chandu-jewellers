@@ -10,7 +10,7 @@ The website for Chandu Jewellers. It's a plain static site (HTML, CSS and JS) wi
 | Gold/silver rate | Automatic (live market rate). To show the shop's own rate instead, fill in `RATES` or use a Google Sheet (see below) |
 | Telugu text | `js/i18n-te.js` (page text), `name_te` / `metal_te` / `desc_te` on each piece, `CATEGORIES_TE` |
 | Add / remove jewellery | `JEWELERY_DATA`: copy a block and change it |
-| Show a piece in "Trending Now" | add `featured: true` |
+| Show a piece first in the collection | add `featured: true` |
 | Categories & their order | `CATEGORIES` |
 
 ### Gold rate: live by default
