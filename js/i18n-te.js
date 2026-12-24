@@ -3,6 +3,7 @@
    To change a translation, edit the Telugu side only. */
 var I18N_TE = {
   // ----- Added in the 2026 redesign -----
+  'Photos are for illustration. Ask us to see the actual pieces in store.': 'ఫోటోలు ఉదాహరణ కోసం మాత్రమే. అసలు నగలు చూడటానికి మా షాప్‌కి రండి.',
   'Find your piece': 'మీకు నచ్చిన నగ ఎంచుకోండి',
   'Family store since 1996': '1996 నుండి కుటుంబ షాప్',
   'Choose photo': 'ఫోటో ఎంచుకోండి',
