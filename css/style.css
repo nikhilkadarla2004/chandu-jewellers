@@ -217,7 +217,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.15;
 .appointment-perks li { display: flex; gap: 10px; padding: 5px 0; font-size: 0.92rem; }
 .appointment-perks li span { color: var(--gold-text); }
 .video-cta { margin-top: 14px; }
-.appointment-photo { display: none; }
+.appointment-photo { display: block; width: 100%; height: 380px; object-fit: cover; object-position: center 22%; border: 1px solid rgba(180, 150, 99, 0.55); border-radius: 16px; margin-top: 20px; }
 .appointment-form { background: var(--ivory); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px; align-self: start; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .chip-group { border: 0; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -403,7 +403,7 @@ details[open] > summary::after { content: '−'; }
   .rates-inner { grid-template-columns: 1fr 1fr; gap: 56px; }
   .calc { padding: 28px; }
   .appointment-inner { grid-template-columns: 1fr 1.1fr; gap: 56px; }
-  .appointment-photo { display: block; width: 100%; height: 300px; object-fit: cover; object-position: center; border: 1px solid rgba(180, 150, 99, 0.55); border-radius: 16px; margin-top: 24px; }
+  .appointment-photo { display: block; width: 100%; height: 440px; object-fit: cover; object-position: center 22%; border: 1px solid rgba(180, 150, 99, 0.55); border-radius: 16px; margin-top: 24px; }
   .appointment-form { padding: 32px; }
   .visit-inner { grid-template-columns: 1fr 1fr; gap: 56px; }
 
