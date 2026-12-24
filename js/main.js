@@ -54,61 +54,25 @@
   }
   var yearEl = $('#year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
-  // ===== Home banner: 3D necklace first, then photos =====
+  // ===== Home banner: the 3D necklace, or a still jewellery photo where 3D is not available =====
   (function hero() {
-    var imgs = $$('.arch-img');
-    var dotsWrap = $('.hero-dots');
-    if (!imgs.length || !dotsWrap) return;
-    var necklace = window.CJNecklace, neckSlide = null;
-    if (necklace) {
-      neckSlide = document.createElement('div');
-      neckSlide.className = 'arch-img neck-slide';
-      necklace.canvas.setAttribute('role', 'img');
-      necklace.canvas.setAttribute('aria-label', '3D illustration of pearls coming together into a necklace');
-      var note = document.createElement('span');
-      note.className = 'neck-note';
-      note.textContent = '3D illustration';
-      neckSlide.appendChild(necklace.canvas);
-      neckSlide.appendChild(note);
-      imgs[0].classList.remove('active');
-      neckSlide.classList.add('active');
-      imgs[0].parentNode.insertBefore(neckSlide, imgs[0]);
-      imgs.unshift(neckSlide);
-      // if the graphics context is lost, fall back to the first photo
-      necklace.canvas.addEventListener('webglcontextlost', function () { go(1); dots[0].hidden = true; });
-    }
-    var small = window.matchMedia('(max-width: 899px)').matches;
-    function load(el) {
-      if (!el.getAttribute('data-bg') || el.dataset.loaded) return;
-      el.style.backgroundImage = "url('" + el.getAttribute('data-bg') + (small ? '-sm' : '') + ".webp')";
-      el.dataset.loaded = '1';
-    }
-    var current = 0, timer = null;
-    var dots = imgs.map(function (el, i) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'hero-dot' + (i === 0 ? ' active' : '');
-      b.setAttribute('aria-label', el === neckSlide ? '3D necklace' : 'Photo ' + (necklace ? i : i + 1));
-      b.addEventListener('click', function () { clearInterval(timer); go(i); });
-      dotsWrap.appendChild(b);
-      return b;
-    });
-    function go(n) {
-      load(imgs[n]);
-      imgs[current].classList.remove('active'); dots[current].classList.remove('active');
-      imgs[n].classList.add('active'); dots[n].classList.add('active');
-      if (necklace) {
-        if (imgs[n] === neckSlide) necklace.show();
-        else necklace.hide();
-      }
-      current = n;
-    }
-    if (necklace) necklace.show();
-    else {
-      load(imgs[0]);
-      load(imgs[1]);
-      if (!reduceMotion) timer = setInterval(function () { if (!document.hidden) go((current + 1) % imgs.length); }, 6000);
-    }
+    var still = $('.hero-still');
+    var necklace = window.CJNecklace;
+    if (!still || !necklace) return;
+    var slide = document.createElement('div');
+    slide.className = 'arch-img neck-slide active';
+    necklace.canvas.setAttribute('role', 'img');
+    necklace.canvas.setAttribute('aria-label', '3D illustration of pearls coming together into a necklace');
+    var note = document.createElement('span');
+    note.className = 'neck-note';
+    note.textContent = '3D illustration';
+    slide.appendChild(necklace.canvas);
+    slide.appendChild(note);
+    still.classList.remove('active');
+    still.parentNode.appendChild(slide);
+    // if the graphics context is lost, fall back to the still photo
+    necklace.canvas.addEventListener('webglcontextlost', function () { slide.remove(); still.classList.add('active'); });
+    necklace.show();
   })();
 
   // ===== Header: mobile menu, shadow on scroll, active link =====
