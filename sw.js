@@ -1,6 +1,6 @@
 // Offline support: pages and code are network-first (always fresh when online),
 // images are cache-first (fast repeat visits). Bump VERSION to force a refresh.
-var VERSION = 'cj-v11';
+var VERSION = 'cj-v12';
 var CORE = ['./', 'index.html', 'css/style.css', 'js/data.js', 'js/i18n-te.js', 'js/main.js', 'js/necklace.js', 'images/icon-192.png', 'images/featured/item-9.webp'];
 
 self.addEventListener('install', function (e) {

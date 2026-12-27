@@ -56,7 +56,8 @@ var CATEGORIES = {
   bracelets: 'Bracelets',
   bangles: 'Bangles',
   harams: 'Harams',
-  mangalsutras: 'Mangalsutras'
+  mangalsutras: 'Mangalsutras',
+  silver: 'Silver'
 };
 var CATEGORIES_TE = {
   rings: 'ఉంగరాలు',
@@ -67,7 +68,8 @@ var CATEGORIES_TE = {
   bracelets: 'బ్రేస్‌లెట్లు',
   bangles: 'గాజులు',
   harams: 'హారాలు',
-  mangalsutras: 'మంగళసూత్రాలు'
+  mangalsutras: 'మంగళసూత్రాలు',
+  silver: 'వెండి'
 };
 
 /* ---------- Jewellery ----------
@@ -93,6 +95,224 @@ var JEWELERY_DATA = [
     name_te: 'గుండ్ల బంగారు చైన్', metal_te: '22K (916) బంగారం · 24 గ్రా',
     desc_te: 'మూడు గుండ్లతో బంగారు చైన్. మా సొంత నగ.',
     tags: ['daily wear', 'traditional']
+  },
+  // Our own pieces from the shop's phone photos, added 27 Dec 2026. Names are descriptive; weights still to come from the shop.
+  {
+    id: 17, name: 'Gold Chain with Ball Beads', category: 'chains', featured: true, own: true,
+    image: 'images/shop/ball-bead-chain.webp', metal: '22K (916) gold',
+    desc: 'A thick woven chain with three round gold beads. One of our own pieces.',
+    name_te: 'గుండ్ల బంగారు చైన్', metal_te: '22K (916) బంగారం',
+    tags: ['traditional', 'daily wear']
+  },
+  {
+    id: 18, name: 'Beaded Gold Chain', category: 'chains', featured: true, own: true,
+    image: 'images/shop/beaded-gold-chain.webp', metal: '22K (916) gold',
+    desc: 'A long chain of cut gold beads with a red stone at the clasp. One of our own pieces.',
+    name_te: 'పూసల బంగారు చైన్', metal_te: '22K (916) బంగారం',
+    tags: ['traditional', 'wedding']
+  },
+  {
+    id: 19, name: 'Bead and Barrel Chain', category: 'chains', own: true,
+    image: 'images/shop/bead-barrel-chain.webp', metal: '22K (916) gold',
+    desc: 'Gold beads alternating with barrel links, worn doubled. One of our own pieces.',
+    name_te: 'బంగారు చైన్', metal_te: '22K (916) బంగారం',
+    tags: ['traditional', 'daily wear']
+  },
+  {
+    id: 20, name: 'Woven Chain with Stone Clasp', category: 'chains', featured: true, own: true,
+    image: 'images/shop/stone-clasp-chain.webp', metal: '22K (916) gold',
+    desc: 'A smooth woven chain finished with a stone-set clasp. One of our own pieces.',
+    name_te: 'రాళ్ల క్లాస్ప్ బంగారు చైన్', metal_te: '22K (916) బంగారం',
+    tags: ['daily wear', 'gift']
+  },
+  {
+    id: 21, name: 'Sparkle Link Chain', category: 'chains', own: true,
+    image: 'images/shop/sparkle-link-chain.webp', metal: '22K (916) gold',
+    desc: 'Diamond-cut links that catch the light along the whole length. One of our own pieces.',
+    name_te: 'బంగారు చైన్', metal_te: '22K (916) బంగారం',
+    tags: ['daily wear', 'gift']
+  },
+  {
+    id: 22, name: 'Flat Link Chain', category: 'chains', own: true,
+    image: 'images/shop/flat-link-chain.webp', metal: '22K (916) gold',
+    desc: 'A long chain of flat, open links. One of our own pieces.',
+    name_te: 'బంగారు చైన్', metal_te: '22K (916) బంగారం',
+    tags: ['daily wear', 'men']
+  },
+  {
+    id: 23, name: 'Snake Chain', category: 'chains', own: true,
+    image: 'images/shop/snake-chain.webp', metal: '22K (916) gold',
+    desc: 'A sleek, rounded snake chain. One of our own pieces.',
+    name_te: 'స్నేక్ చైన్', metal_te: '22K (916) బంగారం',
+    tags: ['daily wear', 'light weight']
+  },
+  {
+    id: 24, name: 'Snake Chains', category: 'chains', own: true,
+    image: 'images/shop/snake-chains-set.webp', metal: '22K (916) gold',
+    desc: 'Snake chains in several lengths and thicknesses. One of our own pieces.',
+    name_te: 'స్నేక్ చైన్లు', metal_te: '22K (916) బంగారం',
+    tags: ['daily wear']
+  },
+  {
+    id: 25, name: 'Rope Chain', category: 'chains', own: true,
+    image: 'images/shop/rope-chain.webp', metal: '22K (916) gold',
+    desc: 'A long twisted rope chain. One of our own pieces.',
+    name_te: 'బంగారు చైన్', metal_te: '22K (916) బంగారం',
+    tags: ['daily wear', 'traditional']
+  },
+  {
+    id: 26, name: 'Long Chain with Beads', category: 'chains', own: true,
+    image: 'images/shop/chain-with-beads-long.webp', metal: '22K (916) gold',
+    desc: 'A long woven chain with textured gold beads on one side. One of our own pieces.',
+    name_te: 'గుండ్ల బంగారు చైన్', metal_te: '22K (916) బంగారం',
+    tags: ['traditional']
+  },
+  {
+    id: 27, name: 'Chain with Stone Pendant', category: 'chains', own: true,
+    image: 'images/shop/chain-ruby-pendant.webp', metal: '22K (916) gold with stones',
+    desc: 'A flat chain carrying a red-stone pendant ringed with white stones. One of our own pieces.',
+    name_te: 'లాకెట్ చైన్', metal_te: 'రాళ్లతో 22K (916) బంగారం',
+    tags: ['gift', 'party']
+  },
+  {
+    id: 28, name: 'Figaro Chain', category: 'chains', own: true,
+    image: 'images/shop/figaro-chain.webp', metal: '22K (916) gold',
+    desc: 'A classic figaro pattern of long and short links. One of our own pieces.',
+    name_te: 'బంగారు చైన్', metal_te: '22K (916) బంగారం',
+    tags: ['daily wear', 'men']
+  },
+  {
+    id: 29, name: 'Bead Link Chain', category: 'chains', own: true,
+    image: 'images/shop/bead-link-chain.webp', metal: '22K (916) gold',
+    desc: 'Rounded bead links with a bright polish. One of our own pieces.',
+    name_te: 'బంగారు చైన్', metal_te: '22K (916) బంగారం',
+    tags: ['daily wear']
+  },
+  {
+    id: 30, name: 'Thick Woven Chains', category: 'chains', own: true,
+    image: 'images/shop/thick-woven-chains.webp', metal: '22K (916) gold',
+    desc: 'Two heavy woven chains. One of our own pieces.',
+    name_te: 'బంగారు చైన్లు', metal_te: '22K (916) బంగారం',
+    tags: ['men', 'traditional']
+  },
+  {
+    id: 31, name: 'Stone Link Bracelet', category: 'bracelets', featured: true, own: true,
+    image: 'images/shop/stone-link-bracelet.webp', metal: '22K (916) gold with stones',
+    desc: 'Gold leaf links joined by rings of pink stones. One of our own pieces.',
+    name_te: 'రాళ్ల బ్రేస్‌లెట్', metal_te: 'రాళ్లతో 22K (916) బంగారం',
+    tags: ['gift', 'party', 'ladies']
+  },
+  {
+    id: 32, name: 'Leaf Link Bracelet', category: 'bracelets', own: true,
+    image: 'images/shop/leaf-link-bracelet.webp', metal: '22K (916) gold',
+    desc: 'Engraved leaf-shaped links in polished gold. One of our own pieces.',
+    name_te: 'బంగారు బ్రేస్‌లెట్', metal_te: '22K (916) బంగారం',
+    tags: ['daily wear', 'gift', 'ladies']
+  },
+  {
+    id: 33, name: 'Broad Woven Bracelet', category: 'bracelets', own: true,
+    image: 'images/shop/broad-woven-bracelet.webp', metal: '22K (916) gold',
+    desc: 'A broad, tightly woven bracelet. One of our own pieces.',
+    name_te: 'బంగారు బ్రేస్‌లెట్', metal_te: '22K (916) బంగారం',
+    tags: ['men', 'daily wear']
+  },
+  {
+    id: 34, name: 'Peacock Billa', category: 'mangalsutras', featured: true, own: true,
+    image: 'images/shop/peacock-billa-green.webp', metal: '22K (916) gold with stones',
+    desc: 'A peacock billa for the pusthela thadu, set with green, white and red stones. One of our own pieces.',
+    name_te: 'నెమలి బిళ్ళ', metal_te: 'రాళ్లతో 22K (916) బంగారం',
+    tags: ['wedding', 'bridal', 'traditional', 'pusthela thadu', 'peacock']
+  },
+  {
+    id: 35, name: 'Peacock Billa with Coloured Stones', category: 'mangalsutras', own: true,
+    image: 'images/shop/peacock-billa-multi.webp', metal: '22K (916) gold with stones',
+    desc: 'A peacock billa set with pink, green and white stones. One of our own pieces.',
+    name_te: 'రంగు రాళ్ల నెమలి బిళ్ళ', metal_te: 'రాళ్లతో 22K (916) బంగారం',
+    tags: ['wedding', 'bridal', 'traditional', 'pusthela thadu', 'peacock']
+  },
+  {
+    id: 36, name: 'Peacock Billa on Chain', category: 'mangalsutras', own: true,
+    image: 'images/shop/peacock-billa-on-chain.webp', metal: '22K (916) gold with stones',
+    desc: 'A small peacock billa fitted on its chain. One of our own pieces.',
+    name_te: 'చైన్‌తో నెమలి బిళ్ళ', metal_te: 'రాళ్లతో 22K (916) బంగారం',
+    tags: ['wedding', 'traditional', 'pusthela thadu', 'peacock']
+  },
+  {
+    id: 37, name: 'Oval Red Stone Billa', category: 'mangalsutras', own: true,
+    image: 'images/shop/oval-red-stone-billa.webp', metal: '22K (916) gold with stones',
+    desc: 'An oval red stone in a ring of white stones, fitted on its chain. One of our own pieces.',
+    name_te: 'ఎర్ర రాయి బిళ్ళ', metal_te: 'రాళ్లతో 22K (916) బంగారం',
+    tags: ['wedding', 'traditional', 'pusthela thadu']
+  },
+  {
+    id: 38, name: 'Round Red Stone Billa', category: 'mangalsutras', own: true,
+    image: 'images/shop/round-red-stone-billa.webp', metal: '22K (916) gold with stones',
+    desc: 'A red centre stone with two rows of white stones. One of our own pieces.',
+    name_te: 'ఎర్ర రాయి బిళ్ళ', metal_te: 'రాళ్లతో 22K (916) బంగారం',
+    tags: ['wedding', 'traditional', 'pusthela thadu']
+  },
+  {
+    id: 39, name: 'Red and Green Stone Billa', category: 'mangalsutras', own: true,
+    image: 'images/shop/red-green-stone-billa.webp', metal: '22K (916) gold with stones',
+    desc: 'A red oval stone between two green stones. One of our own pieces.',
+    name_te: 'ఎరుపు, పచ్చ రాళ్ల బిళ్ళ', metal_te: 'రాళ్లతో 22K (916) బంగారం',
+    tags: ['wedding', 'traditional', 'pusthela thadu']
+  },
+  {
+    id: 40, name: 'White Stone Billa', category: 'mangalsutras', own: true,
+    image: 'images/shop/white-stone-billa.webp', metal: '22K (916) gold with stones',
+    desc: 'A long billa covered in white stones with a red centre. One of our own pieces.',
+    name_te: 'తెల్ల రాళ్ల బిళ్ళ', metal_te: 'రాళ్లతో 22K (916) బంగారం',
+    tags: ['wedding', 'traditional', 'pusthela thadu']
+  },
+  {
+    id: 41, name: 'Floral Peacock Billa', category: 'mangalsutras', own: true,
+    image: 'images/shop/floral-peacock-billa.webp', metal: '22K (916) gold with stones',
+    desc: 'A flower above a peacock, set with pink and white stones. One of our own pieces.',
+    name_te: 'నెమలి బిళ్ళ', metal_te: 'రాళ్లతో 22K (916) బంగారం',
+    tags: ['wedding', 'traditional', 'pusthela thadu', 'peacock']
+  },
+  {
+    id: 42, name: 'Black Bead Chains', category: 'mangalsutras', own: true,
+    image: 'images/shop/black-bead-chains.webp', metal: 'Gold with black beads',
+    desc: 'Nallapusalu chains in a few bead patterns. One of our own pieces.',
+    name_te: 'నల్లపూసల చైన్లు', metal_te: 'నల్లపూసలతో బంగారం',
+    tags: ['wedding', 'traditional', 'nallapusalu', 'daily wear']
+  },
+  {
+    id: 43, name: 'Silver Gemstone Rings', category: 'silver', featured: true, own: true,
+    image: 'images/shop/silver-gemstone-rings.webp', metal: 'Silver with gemstones',
+    desc: 'Silver rings set with single gemstones. One of our own pieces.',
+    name_te: 'వెండి రాళ్ల ఉంగరాలు', metal_te: 'రాళ్లతో వెండి',
+    tags: ['gemstone', 'rings', 'men']
+  },
+  {
+    id: 44, name: 'Silver Curb Chains', category: 'silver', own: true,
+    image: 'images/shop/silver-curb-chains.webp', metal: 'Silver',
+    desc: 'Heavy silver curb chains in several widths. One of our own pieces.',
+    name_te: 'వెండి చైన్లు', metal_te: 'వెండి',
+    tags: ['chains', 'men', 'daily wear']
+  },
+  {
+    id: 45, name: 'Silver Chains', category: 'silver', own: true,
+    image: 'images/shop/silver-chains.webp', metal: 'Silver',
+    desc: 'Silver chains in different link patterns. One of our own pieces.',
+    name_te: 'వెండి చైన్లు', metal_te: 'వెండి',
+    tags: ['chains', 'daily wear']
+  },
+  {
+    id: 46, name: 'Silver Rings with Stones', category: 'silver', own: true,
+    image: 'images/shop/silver-stone-rings-tray.webp', metal: 'Silver with stones',
+    desc: 'A tray of silver rings in many stone colours and shapes. One of our own pieces.',
+    name_te: 'వెండి ఉంగరాలు', metal_te: 'రాళ్లతో వెండి',
+    tags: ['rings', 'gift']
+  },
+  {
+    id: 47, name: 'Silver Rings', category: 'silver', own: true,
+    image: 'images/shop/silver-rings-tray.webp', metal: 'Silver',
+    desc: 'A tray of light silver rings for everyday wear. One of our own pieces.',
+    name_te: 'వెండి ఉంగరాలు', metal_te: 'వెండి',
+    tags: ['rings', 'daily wear', 'light weight']
   },
   {
     id: 1, name: 'Diamond Halo Ring', category: 'rings', featured: true,
