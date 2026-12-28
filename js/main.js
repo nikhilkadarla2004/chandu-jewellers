@@ -652,13 +652,13 @@
   }
   renderHours();
   var q = encodeURIComponent(store.mapsQuery || 'Chandu Jewellers Karimnagar');
-  $('#directionsBtn').href = 'https://www.google.com/maps/dir/?api=1&destination=' + q;
+  $('#directionsBtn').href = 'https://www.google.com/maps/dir/?api=1&destination=' + (store.mapsPin ? encodeURIComponent(store.mapsPin) : q);
   if (store.googleReviews) { $('#reviewsBtn').href = store.googleReviews; $('#reviewsBtn').hidden = false; }
   var mapFrame = $('#mapFrame');
   // Load the map only when it scrolls near view (saves ~1 MB on first load)
   new IntersectionObserver(function (entries, obs) {
     if (entries[0].isIntersecting) {
-      mapFrame.src = 'https://maps.google.com/maps?q=' + q + '&z=15&output=embed';
+      mapFrame.src = 'https://maps.google.com/maps?' + (store.mapsCid ? 'cid=' + store.mapsCid : 'q=' + q) + '&z=16&output=embed';
       obs.disconnect();
     }
   }, { rootMargin: '400px' }).observe(mapFrame);

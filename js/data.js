@@ -11,7 +11,9 @@ var STORE = {
   city: 'Karimnagar',
   state: 'Telangana',
   address: 'Road No. 2, Hanuman Nagar, Rekurti, Karimnagar, Telangana 505451, India',
-  mapsQuery: 'Chandu Jewellers, Road No. 2, Hanuman Nagar, Rekurti, Karimnagar, Telangana 505451', // what Google Maps searches for; exact address works best
+  mapsCid: '10686194041380110821',  // the shop's own Google Maps listing (shown on the map)
+  mapsPin: '18.4638228,79.1099099',  // exact spot of the shop (used by Get Directions)
+  mapsQuery: 'Chandu Jewellers, Road No. 2, Hanuman Nagar, Rekurti, Karimnagar, Telangana 505451', // only used if the two lines above are empty
   hours: ['Open all days, 9 AM – 10 PM (closed on a few festival days)'],
   hours_te: ['ప్రతిరోజూ ఉదయం 9 – రాత్రి 10 (కొన్ని పండుగ రోజుల్లో సెలవు)'], // same in Telugu
   instagram: 'https://instagram.com/chandujewellers1996',
