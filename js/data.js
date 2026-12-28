@@ -10,7 +10,7 @@ var STORE = {
   phoneDisplay: '79812 33951',
   city: 'Karimnagar',
   state: 'Telangana',
-  address: 'Road No. 2, Hanuman Nagar, Rekurti, Karimnagar, Telangana 505451, India',
+  address: 'Lakshmi Nilayam, 15-2-100018, Road No. 2, Hanuman Nagar, Rekurti, Karimnagar, Telangana 505451, India',
   mapsCid: '10686194041380110821',  // the shop's own Google Maps listing (shown on the map)
   mapsPin: '18.4638228,79.1099099',  // exact spot of the shop (used by Get Directions)
   mapsQuery: 'Chandu Jewellers, Road No. 2, Hanuman Nagar, Rekurti, Karimnagar, Telangana 505451', // only used if the two lines above are empty

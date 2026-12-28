@@ -251,7 +251,7 @@ var I18N_TE = {
 
   // ----- Visit -----
   'Our Karimnagar Store': 'మా కరీంనగర్ షాప్',
-  'Road No. 2, Hanuman Nagar, Rekurti, Karimnagar, Telangana 505451, India': 'రోడ్ నెం. 2, హనుమాన్ నగర్, రేకుర్తి, కరీంనగర్, తెలంగాణ 505451, భారతదేశం',
+  'Lakshmi Nilayam, 15-2-100018, Road No. 2, Hanuman Nagar, Rekurti, Karimnagar, Telangana 505451, India': 'లక్ష్మీ నిలయం, 15-2-100018, రోడ్ నెం. 2, హనుమాన్ నగర్, రేకుర్తి, కరీంనగర్, తెలంగాణ 505451, భారతదేశం',
   'Get Directions': 'దారి చూపించు',
   'Call Us': 'కాల్ చేయండి',
   '★ Google Reviews': '★ గూగుల్ రివ్యూలు',
